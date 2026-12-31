@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools==78.1.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "green-means-go"
+version = "0.1.0"
+description = "A Robust Statistical Decision Support System for Formula 1 Race Strategy"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = ["fastf1==3.8.3", "pandas==2.3.3"]
+
+[project.scripts]
+gmg-completed-laps = "green_means_go.completed_laps:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
