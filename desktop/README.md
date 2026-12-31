@@ -1,6 +1,15 @@
 # Green Means Go · Desktop 0.6
 
-Open **Launch.cmd** on Windows. Choose any 2025 Grand Prix and a driver, then use **Next window** to reach a supported decision. **Start**, **Pause**, **Step lap**, the speed selector and **Finish replay** control the event clock. Each restart creates its own SQLite journal under `%LOCALAPPDATA%\GreenMeansGo\replays`.
+**Public clone:** open **Launch.cmd** after installing Python 3.11 dependencies
+as in the root README. This launches the self-contained synthetic frontier demo.
+Use `python -B desktop/app.py --json` for headless output or
+`--plot docs/demo-frontier.png` to generate a real output chart (from root).
+For the full historical replay, the authorized, hash-matching
+`season_2025.json`, `season_pit/` and `pit_sources/` must be supplied locally;
+they are deliberately not included in this repository. From the root run
+`python -B desktop/app.py --historical` only with those inputs.
+
+**Historical replay (requires authorized inputs):** Choose any 2025 Grand Prix and a driver, then use **Next window** to reach a supported decision. **Start**, **Pause**, **Step lap**, the speed selector and **Finish replay** control the event clock. Each restart creates its own SQLite journal under `%LOCALAPPDATA%\GreenMeansGo\replays`.
 
 **Ready** indicates local inputs are present. The loader checks their hashes. **Partial data** allows replay with missing channels. **Download required** requests a timing rebuild from an intact snapshot or a FastF1 fetch for the selected round. **Pause** cancels an active download. Only matching timing bytes enter `%LOCALAPPDATA%\GreenMeansGo\season-2025`. Upstream revisions and broken source bindings can result in **Unsupported**. Restore the verified feed if a hash check fails. Optional missing telemetry remains unavailable.
 
@@ -31,6 +40,11 @@ The first supported origin starts a single-car branch. The field branch requires
 Post-race pairing requires a common time origin, complete numbered-lap coverage and bound entries, exits and compounds through the same finish. Both policies run under identical random draws and exogenous conditions. The realized-schedule variant uses rain and control exposure by historical lap index. The hypothetical weather reversal and neutralisation deliberately stress the result. SC/VSC delays and pit factors are assumed. A red interruption or unresolved weather suppresses the realized-schedule variant. The realized historical elapsed time includes actual interruptions and is displayed separately.
 
 ## Reproduction
+
+The verified public test command is `python -B scripts/run_public_checks.py`
+from the repository root. The following legacy historical integration commands
+are out of scope for the public tests and require matching authorized data.
+Do not treat them as passed by running the synthetic demo.
 
 From the desktop directory, run these commands using the project's Python environment.
 

@@ -1,0 +1,1093 @@
+{
+  "$id": "urn:green-means-go:task9-experimental-forecast:0.1.0:amendment-v3",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Phase A structural schema; mandatory exact semantic checks in schemas.validate_record.",
+  "properties": {
+    "contracts": {
+      "additionalProperties": false,
+      "properties": {
+        "admission_policy": {
+          "type": "string"
+        },
+        "baseline_policy": {
+          "type": "string"
+        },
+        "code_manifest_sha256": {
+          "pattern": "[0-9a-f]{64}",
+          "type": "string"
+        },
+        "design_version": {
+          "type": "string"
+        },
+        "evaluation_manifest_sha256": {
+          "pattern": "[0-9a-f]{64}",
+          "type": "string"
+        },
+        "forecast_schema": {
+          "type": "string"
+        },
+        "information_time": {
+          "type": "string"
+        },
+        "numeric_policy": {
+          "type": "string"
+        },
+        "recovery_policy": {
+          "type": "string"
+        },
+        "sensitivity_policy": {
+          "type": "string"
+        },
+        "transition_support": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "design_version",
+        "numeric_policy",
+        "forecast_schema",
+        "information_time",
+        "transition_support",
+        "baseline_policy",
+        "recovery_policy",
+        "admission_policy",
+        "sensitivity_policy",
+        "evaluation_manifest_sha256",
+        "code_manifest_sha256"
+      ],
+      "type": "object"
+    },
+    "decision": {
+      "additionalProperties": false,
+      "properties": {
+        "abstention_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "exploratory_admission": {
+          "type": "string"
+        },
+        "failure_categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "issuance_status": {
+          "type": "string"
+        },
+        "issued": {
+          "type": "boolean"
+        },
+        "numeric_computable": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pipeline_status": {
+          "type": "string"
+        },
+        "rank_screen_status": {
+          "type": "string"
+        },
+        "structural_status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "structural_status",
+        "exploratory_admission",
+        "issued",
+        "issuance_status",
+        "abstention_reasons",
+        "numeric_computable",
+        "rank_screen_status",
+        "pipeline_status",
+        "failure_categories"
+      ],
+      "type": "object"
+    },
+    "identity": {
+      "additionalProperties": false,
+      "properties": {
+        "R": {
+          "enum": [
+            "R0",
+            "R1",
+            "R2",
+            "R3"
+          ]
+        },
+        "driver_number": {
+          "type": "string"
+        },
+        "experiment_id": {
+          "type": "string"
+        },
+        "horizon": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "method_id": {
+          "type": "string"
+        },
+        "origin_lap": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "session_id": {
+          "type": "string"
+        },
+        "target_lap": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "experiment_id",
+        "session_id",
+        "driver_number",
+        "origin_lap",
+        "target_lap",
+        "horizon",
+        "R",
+        "method_id"
+      ],
+      "type": "object"
+    },
+    "interpretation": {
+      "additionalProperties": false,
+      "properties": {
+        "evaluation_role": {
+          "type": "string"
+        },
+        "extrapolation_status": {
+          "type": "string"
+        },
+        "forecast_kind": {
+          "type": "string"
+        },
+        "fresh_validation": {
+          "type": "string"
+        },
+        "live_validated": {
+          "const": false
+        },
+        "uncertainty_claim": {
+          "type": "string"
+        },
+        "upstream_accuracy_known": {
+          "const": false
+        },
+        "validation_status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "forecast_kind",
+        "extrapolation_status",
+        "validation_status",
+        "evaluation_role",
+        "uncertainty_claim",
+        "live_validated",
+        "upstream_accuracy_known",
+        "fresh_validation"
+      ],
+      "type": "object"
+    },
+    "numeric": {
+      "additionalProperties": false,
+      "properties": {
+        "historical_binary_preserved": {
+          "const": true
+        },
+        "levels": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "denominator": {
+                "maximum": 9007199254740991,
+                "minimum": 1,
+                "type": "integer"
+              },
+              "numerator": {
+                "maximum": 9007199254740991,
+                "minimum": -9007199254740991,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "numerator",
+              "denominator"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "quantile_definition": {
+          "type": "string"
+        },
+        "rank_spacing": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "denominator": {
+                  "maximum": 9007199254740991,
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "numerator": {
+                  "maximum": 9007199254740991,
+                  "minimum": -9007199254740991,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "numerator",
+                "denominator"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ranks": {
+          "anyOf": [
+            {
+              "items": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "status": {
+          "type": "string"
+        },
+        "tail_geometry": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "above_count": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "below_count": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "equal_count": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "first_tie_rank": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "k": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "last_tie_rank": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "tau": {
+                "additionalProperties": false,
+                "properties": {
+                  "denominator": {
+                    "maximum": 9007199254740991,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "numerator": {
+                    "maximum": 9007199254740991,
+                    "minimum": -9007199254740991,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "numerator",
+                  "denominator"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "tau",
+              "k",
+              "below_count",
+              "equal_count",
+              "above_count",
+              "first_tie_rank",
+              "last_tie_rank"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "upstream_measurement_resolution": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "quantile_definition",
+        "levels",
+        "ranks",
+        "rank_spacing",
+        "tail_geometry",
+        "historical_binary_preserved",
+        "upstream_measurement_resolution"
+      ],
+      "type": "object"
+    },
+    "origin": {
+      "additionalProperties": false,
+      "properties": {
+        "at_cutoff_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "before_count": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "compound": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "context_status": {
+          "type": "string"
+        },
+        "episode_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "field_provenance": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "availability_class": {
+                "type": "string"
+              },
+              "contract_version": {
+                "type": "string"
+              },
+              "cutoff_relation": {
+                "type": "string"
+              },
+              "field_name": {
+                "type": "string"
+              },
+              "information_mode": {
+                "type": "string"
+              },
+              "origin_time": {
+                "anyOf": [
+                  {
+                    "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "permission_reason": {
+                "type": "string"
+              },
+              "revision_history_known": {
+                "const": false
+              },
+              "source_event_time": {
+                "anyOf": [
+                  {
+                    "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source_lap_end": {
+                "anyOf": [
+                  {
+                    "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source_ref": {
+                "type": "string"
+              },
+              "value": {}
+            },
+            "required": [
+              "field_name",
+              "source_ref",
+              "source_event_time",
+              "source_lap_end",
+              "origin_time",
+              "cutoff_relation",
+              "availability_class",
+              "permission_reason",
+              "value",
+              "revision_history_known",
+              "information_mode",
+              "contract_version"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "information_mode": {
+          "type": "string"
+        },
+        "max_admitted_time_s": {
+          "anyOf": [
+            {
+              "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "origin_time_s": {
+          "anyOf": [
+            {
+              "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rainfall": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "retrospective_eligible": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source_stint": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "track_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tyre_age": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "weather_freshness_s": {
+          "anyOf": [
+            {
+              "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "weather_time_s": {
+          "anyOf": [
+            {
+              "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "origin_time_s",
+        "max_admitted_time_s",
+        "information_mode",
+        "before_count",
+        "at_cutoff_count",
+        "retrospective_eligible",
+        "source_stint",
+        "compound",
+        "tyre_age",
+        "episode_id",
+        "track_status",
+        "rainfall",
+        "weather_time_s",
+        "weather_freshness_s",
+        "context_status",
+        "field_provenance"
+      ],
+      "type": "object"
+    },
+    "prediction": {
+      "additionalProperties": false,
+      "properties": {
+        "b0_anchor_decimal_s": {
+          "anyOf": [
+            {
+              "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "interval_level": {
+          "additionalProperties": false,
+          "properties": {
+            "denominator": {
+              "maximum": 9007199254740991,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "numerator": {
+              "maximum": 9007199254740991,
+              "minimum": -9007199254740991,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "numerator",
+            "denominator"
+          ],
+          "type": "object"
+        },
+        "lower_decimal_s": {
+          "anyOf": [
+            {
+              "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "q10_decimal_s": {
+          "anyOf": [
+            {
+              "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "q50_decimal_s": {
+          "anyOf": [
+            {
+              "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "q90_decimal_s": {
+          "anyOf": [
+            {
+              "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "upper_decimal_s": {
+          "anyOf": [
+            {
+              "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "b0_anchor_decimal_s",
+        "q10_decimal_s",
+        "q50_decimal_s",
+        "q90_decimal_s",
+        "lower_decimal_s",
+        "upper_decimal_s",
+        "interval_level"
+      ],
+      "type": "object"
+    },
+    "residual_history": {
+      "additionalProperties": false,
+      "properties": {
+        "age_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "age_min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "age_span": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "distinct_decimal_values": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "extrapolation_distance": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "history_stop_reason": {
+          "type": "string"
+        },
+        "m": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "rejection_reason_counts": {
+          "type": "object"
+        },
+        "residual_keys": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "residuals": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "R": {
+                "type": "string"
+              },
+              "binary_reconstruction_difference_s": {
+                "additionalProperties": false,
+                "properties": {
+                  "denominator": {
+                    "pattern": "[1-9][0-9]*",
+                    "type": "string"
+                  },
+                  "numerator": {
+                    "pattern": "0|-?[1-9][0-9]*",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "numerator",
+                  "denominator"
+                ],
+                "type": "object"
+              },
+              "compound": {
+                "type": "string"
+              },
+              "cutoff_relation": {
+                "type": "string"
+              },
+              "driver_number": {
+                "type": "string"
+              },
+              "episode_id": {
+                "type": "string"
+              },
+              "error_decimal_s": {
+                "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+                "type": "string"
+              },
+              "historical_binary_error_token": {
+                "type": "string"
+              },
+              "historical_binary_forecast_token": {
+                "type": "string"
+              },
+              "historical_origin_time_s": {
+                "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+                "type": "string"
+              },
+              "issuance_record_ref": {
+                "type": "string"
+              },
+              "model_policy_version": {
+                "type": "string"
+              },
+              "origin_age": {
+                "type": "number"
+              },
+              "origin_lap": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "origin_lap_time_decimal_s": {
+                "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+                "type": "string"
+              },
+              "origin_lap_time_token": {
+                "type": "string"
+              },
+              "origin_source_row_index": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "rainfall": {
+                "type": "boolean"
+              },
+              "residual_key": {
+                "type": "string"
+              },
+              "scoring_record_ref": {
+                "type": "string"
+              },
+              "session_id": {
+                "type": "string"
+              },
+              "snapshot_sha256": {
+                "pattern": "[0-9a-f]{64}",
+                "type": "string"
+              },
+              "source_run_id": {
+                "type": "string"
+              },
+              "source_stint": {
+                "type": "number"
+              },
+              "target_end_s": {
+                "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+                "type": "string"
+              },
+              "target_lap": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "target_lap_time_decimal_s": {
+                "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+                "type": "string"
+              },
+              "target_lap_time_token": {
+                "type": "string"
+              },
+              "target_source_row_index": {
+                "minimum": 0,
+                "type": "integer"
+              }
+            },
+            "required": [
+              "residual_key",
+              "session_id",
+              "driver_number",
+              "origin_lap",
+              "target_lap",
+              "R",
+              "source_stint",
+              "compound",
+              "episode_id",
+              "rainfall",
+              "origin_age",
+              "historical_origin_time_s",
+              "target_end_s",
+              "cutoff_relation",
+              "origin_source_row_index",
+              "target_source_row_index",
+              "origin_lap_time_token",
+              "target_lap_time_token",
+              "origin_lap_time_decimal_s",
+              "target_lap_time_decimal_s",
+              "error_decimal_s",
+              "historical_binary_forecast_token",
+              "historical_binary_error_token",
+              "binary_reconstruction_difference_s",
+              "source_run_id",
+              "model_policy_version",
+              "issuance_record_ref",
+              "scoring_record_ref",
+              "snapshot_sha256"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "sequence_runs": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "first_origin_lap": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "last_origin_lap": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "ordered_residual_keys": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "residual_count": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "run_id": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "run_id",
+              "ordered_residual_keys",
+              "first_origin_lap",
+              "last_origin_lap",
+              "residual_count"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "suffix_lap_keys": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "suffix_lap_keys",
+        "residual_keys",
+        "residuals",
+        "m",
+        "distinct_decimal_values",
+        "age_min",
+        "age_max",
+        "age_span",
+        "extrapolation_distance",
+        "sequence_runs",
+        "history_stop_reason",
+        "rejection_reason_counts"
+      ],
+      "type": "object"
+    },
+    "sensitivity": {
+      "additionalProperties": false,
+      "properties": {
+        "diagnostic_ref": {
+          "type": "null"
+        },
+        "diagnostic_sha256": {
+          "type": "null"
+        },
+        "policy_version": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "policy_version",
+        "status",
+        "diagnostic_ref",
+        "diagnostic_sha256"
+      ],
+      "type": "object"
+    },
+    "source": {
+      "additionalProperties": false,
+      "properties": {
+        "completed_path": {
+          "type": "string"
+        },
+        "completed_sha256": {
+          "pattern": "[0-9a-f]{64}",
+          "type": "string"
+        },
+        "historical_issuance_sha256": {
+          "pattern": "[0-9a-f]{64}",
+          "type": "string"
+        },
+        "historical_scoring_sha256": {
+          "pattern": "[0-9a-f]{64}",
+          "type": "string"
+        },
+        "origin_lap_time_decimal_s": {
+          "pattern": "0|-?(?:[1-9][0-9]*|0)(?:\\.[0-9]*[1-9])?",
+          "type": "string"
+        },
+        "origin_lap_time_token": {
+          "type": "string"
+        },
+        "origin_source_row_index": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "snapshot_path": {
+          "type": "string"
+        },
+        "snapshot_sha256": {
+          "pattern": "[0-9a-f]{64}",
+          "type": "string"
+        },
+        "source_run_id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "snapshot_path",
+        "snapshot_sha256",
+        "completed_path",
+        "completed_sha256",
+        "origin_source_row_index",
+        "origin_lap_time_token",
+        "origin_lap_time_decimal_s",
+        "source_run_id",
+        "historical_issuance_sha256",
+        "historical_scoring_sha256"
+      ],
+      "type": "object"
+    },
+    "support": {
+      "additionalProperties": false,
+      "properties": {
+        "direct_status": {
+          "type": "string"
+        },
+        "strict_issuance": {
+          "type": "string"
+        },
+        "strict_reasons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "transport_assumption": {
+          "type": "string"
+        },
+        "transport_scope": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "direct_status",
+        "strict_issuance",
+        "strict_reasons",
+        "transport_scope",
+        "transport_assumption"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "identity",
+    "contracts",
+    "source",
+    "origin",
+    "support",
+    "residual_history",
+    "numeric",
+    "prediction",
+    "decision",
+    "interpretation",
+    "sensitivity"
+  ],
+  "type": "object"
+}

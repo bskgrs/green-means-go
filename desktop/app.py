@@ -1,5 +1,6 @@
 """GREEN MEANS GO — native research pit wall. Run with the project Python."""
 import argparse
+import sys
 import json
 import time
 import tkinter as tk
@@ -7,6 +8,15 @@ from tkinter import ttk,filedialog,messagebox
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from threading import Event
+# Public demo has no external replay data. Historical replay is opt-in.
+if __name__ == "__main__":
+    if "--historical" not in sys.argv:
+        from public_demo import main
+        main()
+        raise SystemExit(0)
+    sys.argv.remove("--historical")
+    if not (Path(__file__).resolve().parent / "season_2025.json").is_file():
+        raise SystemExit("Historical replay requires authorized, hash-matching local season bundle. Use the default synthetic demo.")
 from season import restore, status as event_status
 from timing import Archive,CATALOG,BASE
 from telemetry import Telemetry

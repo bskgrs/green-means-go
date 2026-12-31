@@ -7,7 +7,7 @@ from timing import Archive,ReplayClock,Field,BASE
 from session import Session,review
 from journal import encoded
 from telemetry import Telemetry
-REPO=BASE if (BASE/"outputs/runs").exists() else Path("C:/Projects/green-means-go")
+REPO=BASE
 class DesktopTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

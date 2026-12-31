@@ -7,8 +7,6 @@ from pathlib import Path
 from replay import Race, TRACK, latest
 
 BASE=Path(__file__).resolve().parent.parent
-if not (BASE/"outputs/runs").is_dir():
-    BASE=Path("C:/Projects/green-means-go")
 from season import EVENTS,source_dir,feed
 CATALOG={sid:(e["label"],e["distance"],e["rel"],e["source"]["completed_laps.json"],e["source"]["source_snapshot.json"]) for sid,e in EVENTS.items()}
 LAP_FIELDS="driver_number driver_code team lap_number lap_start_session_s lap_end_session_s lap_time_s tyre_life_laps stint_number compound pit_in_session_s pit_out_session_s is_inlap is_outlap is_race_start_lap is_restart_lap track_status_raw source_row_index".split()

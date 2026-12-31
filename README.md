@@ -6,6 +6,37 @@ How should a race strategist compare alternative pit-stop plans while accounting
 
 ![Race replay and decision-support workflow](docs/overview.svg)
 
+## Quickstart: run the public synthetic demo
+
+From a fresh clone on Windows (Python 3.11):
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
+.\.venv\Scripts\python.exe -B desktop/app.py
+```
+
+The default launch opens a **synthetic-only native demo**. It runs the unchanged
+v0.6 adaptive model and decision frontier on six invented laps without reading
+a race archive, making a network request, or requiring a private data bundle.
+The historical pit-wall replay is a separate, opt-in entry point.
+
+![Actual output produced by the v0.6 synthetic decision frontier](docs/demo-frontier.png)
+
+*Generated directly from the demo engine (not a GUI screenshot). Example: at lap
+6 of an invented 18-lap race, the conditional plan is L7 HARD, about 1.74 s
+lower expected remaining model time than the L8 HARD reference. Assumptions:
+open pit lane, known synthetic spare sets, fixed 2.5 s service component, 192
+paired scenario worlds. Shared drift is unresolved; age extrapolation and
+compound effects are scenario assumptions. No historical F1 validation is implied.*
+
+For a headless, reproducible output and the same chart:
+
+```powershell
+.\.venv\Scripts\python.exe -B desktop/app.py --json --plot docs/demo-frontier.png
+.\.venv\Scripts\python.exe -B scripts/run_public_checks.py
+```
+
 ## What the system does
 
 | Layer | Input | Role |
@@ -45,24 +76,23 @@ These numbers were recorded during project development with local replay inputs.
 | `tests/`, `desktop/test_*.py` | Provided automated test source |
 | `docs/`, `desktop/V06_METHOD.md` | Statistical contracts, scenario methodology and documented limitations |
 
-## Run from source
+## Reproducibility and historical replay
 
-Windows with Python 3.11 is the development environment. From the repository root:
+The public checks cover the synthetic desktop frontier, completed-lap validation,
+eligibility, comparison population, recovery, and Task 9 numerical, issuance,
+provenance, schema and sensitivity tests. They are also run in GitHub Actions.
+A clean Windows Python 3.11 environment passed 249 selected tests; this is
+software and contract evidence, not statistical validation on real races.
 
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -e .
-.\.venv\Scripts\python.exe -B desktop/app.py
-```
-
-Alternatively use the desktop's `Launch.cmd` after preparing the environment. See [desktop instructions](desktop/README.md) for the actual replay controls, local data status and development commands. To inspect available unit tests:
-
-```powershell
-cd desktop
-..\.venv\Scripts\python.exe -B -m unittest discover -v
-```
-
-The public source snapshot excludes frozen race inputs, timing bundles, generated audit outputs and archive/holdout data. Some data-dependent entry points and tests require authorized matching local inputs. No complete public-data replay or new test run is claimed here.
+The full historical replay requires the original authorized, hash-matching
+season manifest and local source bundles, including `desktop/season_2025.json`,
+`desktop/season_pit/`, `desktop/pit_sources/` and source timing inputs as
+described in [desktop instructions](desktop/README.md). Those files are not
+included in the public repository. When authorized matching inputs have been
+placed locally, use `desktop/app.py --historical`. Historical integration
+tests are deliberately not part of public CI; they are not counted as passed.
+No original private data, holdout or journal was accessed to generate the
+public demo.
 
 ## Important boundaries
 
