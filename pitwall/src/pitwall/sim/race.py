@@ -85,6 +85,20 @@ def simulate(grid: Grid, world: World, plan: Plan, last: int, rng: np.random.Gen
     return history
 
 
+NO_STOP = 99
+
+
+def to_the_flag(grid: Grid, world: World, plan: Plan, rng: np.random.Generator,
+                ) -> tuple[np.ndarray, np.ndarray]:
+    """Time at the flag and lap of the next stop (NO_STOP if none), both [world, car]."""
+    race = _Running(grid, world, plan, rng, (), 1)
+    stop = np.full(race.shape, NO_STOP)
+    for lap in range(int(grid.done.min()) + 1, world.laps + 1):
+        race.run_lap(lap)
+        stop = np.where((race.made > 0) & (stop == NO_STOP), lap, stop)
+    return race.shown, stop
+
+
 class _Running:
     def __init__(self, grid: Grid, world: World, plan: Plan, rng: np.random.Generator,
                  orders: tuple[Order, ...], copies: int) -> None:

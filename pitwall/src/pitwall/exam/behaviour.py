@@ -14,6 +14,7 @@ import numpy as np
 from pitwall.data.race import GREEN, Race
 from pitwall.data.store import Store, Weekend
 from pitwall.decide.call import NO_CALL, PIT_NOW, Strategist
+from pitwall.exam.resume import once
 from pitwall.exam.walk import worker_pool
 from pitwall.sim.engine import Racing
 
@@ -137,8 +138,9 @@ def _follow_job(job: Path, where: tuple, row: int) -> dict:
 
 
 def run(store: Store, year: int, workers: int, history: list[int],
-        learn: bool = True) -> Iterator[list[dict]]:
-    """Follow the chosen cars through a season; the engine learns after every race."""
+        learn: bool = True, done: Path | None = None) -> Iterator[list[dict]]:
+    """Follow the chosen cars through a season; the engine learns after every race. Cars whose
+    calls are in the folder `done` are not followed again."""
     racing = Racing()
     racing.fit([store.weekend(y, s) for y in history for s in store.races(y)])
     with worker_pool(workers) as pool, TemporaryDirectory() as folder:
@@ -148,7 +150,9 @@ def run(store: Store, year: int, workers: int, history: list[int],
             job = Path(folder) / f"{session['session_key']}.pickle"
             job.write_bytes(pickle.dumps(racing))
             where = (store.root, store.folder, year, session)
-            waiting.append([pool.submit(_follow_job, job, where, row)
+            path = f"{session['session_key']}-{{}}.pickle"
+            waiting.append([pool.submit(once, done and done / path.format(row),
+                                        _follow_job, job, where, row)
                             for row in followed(weekend.race)])
             if learn:
                 racing.update(weekend)

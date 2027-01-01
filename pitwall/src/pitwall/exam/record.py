@@ -6,8 +6,9 @@ from pathlib import Path
 
 import numpy as np
 
+from pitwall.exam.resume import write_whole
 from pitwall.exam.walk import Result
-from pitwall.forecast import KINDS, Forecast
+from pitwall.forecast import KINDS, PASSED, ROWS, WHO_STOPPED, Forecast
 from pitwall.models.mixture import Mixture, Settings
 
 
@@ -23,6 +24,7 @@ class Record:
     safety_car: np.ndarray
     lost: dict[str, dict[str, int]]
     forecasts: dict[str, dict[str, Forecast]] = field(default_factory=dict)  # kind, model
+    described: Forecast = field(default_factory=dict)  # ROWS and PASSED of the pair questions
 
 
 def from_result(result: Result, order: int) -> Record:
@@ -36,31 +38,35 @@ def from_result(result: Result, order: int) -> Record:
     forecasts: dict[str, dict[str, Forecast]] = {kind: {} for kind in KINDS}
     for name, kinds in result.forecasts.items():
         for kind, forecast in kinds.items():
-            forecasts[kind][name] = {target: forecast[target] for target in KINDS[kind]}
+            if ROWS not in forecast:
+                forecasts[kind][name] = {target: forecast[target] for target in KINDS[kind]}
     return Record(race.meta.year, race.meta.circuit, order, asked, answers,
-                  result.sheets["pair"].safety_car, lost, forecasts)
+                  result.sheets["pair"].safety_car, lost, forecasts,
+                  result.forecasts.get("variables", {}).get("pair", {}))
 
 
 def save(record: Record, folder: Path) -> None:
-    folder.mkdir(parents=True, exist_ok=True)
     arrays = {"safety_car": record.safety_car, "order": np.array(record.order),
               "circuit": np.array(record.circuit), "year": np.array(record.year)}
+    arrays |= record.described  # in full: rounding would move a few tree splits
     for kind in KINDS:
         arrays[f"asked/{kind}"] = record.asked[kind]
         arrays[f"lost/{kind}"] = np.array(sorted(record.lost[kind].items()), dtype=str)
         for target in KINDS[kind]:
             arrays[f"answer/{target}"] = record.answers[kind][target].astype(np.float32)
+        if WHO_STOPPED in record.answers[kind]:
+            arrays[f"answer/{WHO_STOPPED}"] = record.answers[kind][WHO_STOPPED].astype(np.int8)
         for name, forecast in record.forecasts[kind].items():
             for target, values in forecast.items():
                 arrays[f"model/{name}/{target}"] = values.astype(np.float32)
-    part = folder / f"{record.year}-{record.order:02d}.part.npz"
-    np.savez_compressed(part, **arrays)
-    part.rename(folder / f"{record.year}-{record.order:02d}.npz")
+    write_whole(folder / f"{record.year}-{record.order:02d}.npz",
+                lambda file: np.savez_compressed(file, **arrays))
 
 
 def load(path: Path) -> Record:
     with np.load(path) as data:
         kind_of = {target: kind for kind, targets in KINDS.items() for target in targets}
+        kind_of[WHO_STOPPED] = "pair"
         forecasts: dict[str, dict[str, Forecast]] = {kind: {} for kind in KINDS}
         answers: dict[str, dict[str, np.ndarray]] = {kind: {} for kind in KINDS}
         for key in data.files:
@@ -73,7 +79,8 @@ def load(path: Path) -> Record:
                 for kind in KINDS}
         return Record(int(data["year"]), str(data["circuit"]), int(data["order"]),
                       {kind: data[f"asked/{kind}"] for kind in KINDS}, answers,
-                      data["safety_car"], lost, forecasts)
+                      data["safety_car"], lost, forecasts,
+                      {name: data[name] for name in (ROWS, PASSED) if name in data.files})
 
 
 def load_all(folder: Path, years: list[int]) -> list[Record]:
@@ -94,9 +101,9 @@ def mix(records: list[Record], settings: Settings, name: str, members: list[str]
                       if not m.startswith("mix") and (members is None or m in members)}
             if not chosen:
                 continue
-            combined = mixture.combine(kind, chosen)
+            combined = mixture.combine(kind, chosen, record.described)
             if learn:
-                mixture.learn(kind, record.answers[kind], chosen, combined)
+                mixture.learn(kind, record.answers[kind], chosen, combined, record.described)
             models[name] = combined
         yield record
 

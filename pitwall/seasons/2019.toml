@@ -1,0 +1,177 @@
+year = 2019  # for training only: races from TracingInsights, see src/pitwall/data/history.py
+
+[compounds]  # softest first; roles, not the names on the tyres
+dry = ["SOFT", "MEDIUM", "HARD"]
+wet = ["INTERMEDIATE", "WET"]
+source = "https://www.fia.com/sites/default/files/2019_sporting_regulations_-_2019-03-12.pdf"
+
+[passing]
+system = "drs"
+source = "https://www.fia.com/sites/default/files/2019_sporting_regulations_-_2019-03-12.pdf"
+
+[[rules]]
+type = "min_dry_compounds"
+value = 2
+source = "https://www.fia.com/sites/default/files/2019_sporting_regulations_-_2019-03-12.pdf"
+
+# Until 2021 the first ten had to start on the tyres of their best lap in Q2. The engine does
+# not know that rule: it concerns the first set only, which is read from the race itself.
+
+# Scheduled distance as in the official timing.
+[[circuits]]
+name = "Melbourne"
+laps = 58
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019--australian-grand-prix-preview/"
+[[circuits]]
+name = "Sakhir"
+laps = 57
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-bahrain-grand-prix--preview/"
+[[circuits]]
+name = "Shanghai"
+laps = 56
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-chinese-grand-prix---preview/"
+[[circuits]]
+name = "Baku"
+laps = 51
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-azerbaijan-grand-prix-preview/"
+[[circuits]]
+name = "Catalunya"
+laps = 66
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-spanish-grand-prix---preview/"
+[[circuits]]
+name = "Monte Carlo"
+laps = 78
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-monaco-grand-prix---preview/"
+[[circuits]]
+name = "Montreal"
+laps = 70
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-canada-grand-prix--preview/"
+[[circuits]]
+name = "Paul Ricard"
+laps = 53
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-french-grand-prix---preview/"
+[[circuits]]
+name = "Spielberg"
+laps = 71
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-austrian-grand-prix----preview/"
+[[circuits]]
+name = "Silverstone"
+laps = 52
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-british-grand-prix--preview/"
+[[circuits]]
+name = "Hockenheim"
+laps = 64
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-german-grand-prix---preview/"
+[[circuits]]
+name = "Hungaroring"
+laps = 70
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-hungarian-grand-prix---preview/"
+[[circuits]]
+name = "Spa-Francorchamps"
+laps = 44
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-belgian-grand-prix---preview/"
+[[circuits]]
+name = "Monza"
+laps = 53
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-italian-grand-prix--preview/"
+[[circuits]]
+name = "Singapore"
+laps = 61
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-singapore-grand-prix---preview/"
+[[circuits]]
+name = "Sochi"
+laps = 53
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-russian-grand-prix---preview/"
+[[circuits]]
+name = "Suzuka"
+laps = 53
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-japanese-grand-prix---preview/"
+[[circuits]]
+name = "Mexico City"
+laps = 71
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-mexican-grand-prix--preview/"
+[[circuits]]
+name = "Austin"
+laps = 56
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-united-states-grand-prix---preview/"
+[[circuits]]
+name = "Interlagos"
+laps = 71
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-brazilian-grand-prix---preview/"
+[[circuits]]
+name = "Yas Marina Circuit"
+laps = 55
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2019-abu-dhabi-grand-prix--preview/"
+
+# id: the same for a renamed team. power_unit: who built it, whatever the badge says.
+[[teams]]
+name = "Mercedes"
+id = "mercedes"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2019%20Abu%20Dhabi%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Ferrari"
+id = "ferrari"
+power_unit = "Ferrari"
+source = "https://www.fia.com/sites/default/files/decision-document/2019%20Abu%20Dhabi%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Red Bull Racing"
+id = "red_bull"
+power_unit = "Honda"
+source = "https://www.fia.com/sites/default/files/decision-document/2019%20Abu%20Dhabi%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "McLaren"
+id = "mclaren"
+power_unit = "Renault"
+source = "https://www.fia.com/sites/default/files/decision-document/2019%20Abu%20Dhabi%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Williams"
+id = "williams"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2019%20Abu%20Dhabi%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Haas F1 Team"
+id = "haas"
+power_unit = "Ferrari"
+source = "https://www.fia.com/sites/default/files/decision-document/2019%20Abu%20Dhabi%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Racing Point"
+id = "silverstone_team"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2019%20Abu%20Dhabi%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Renault"
+id = "enstone"
+power_unit = "Renault"
+source = "https://www.fia.com/sites/default/files/decision-document/2019%20Abu%20Dhabi%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Toro Rosso"
+id = "faenza"
+power_unit = "Honda"
+source = "https://www.fia.com/sites/default/files/decision-document/2019%20Abu%20Dhabi%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Alfa Romeo Racing"
+id = "hinwil"
+power_unit = "Ferrari"
+source = "https://www.fia.com/sites/default/files/decision-document/2019%20Abu%20Dhabi%20Grand%20Prix%20-%20Entry%20List.pdf"

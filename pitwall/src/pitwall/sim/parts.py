@@ -18,8 +18,8 @@ CLOSE = 2.0  # seconds: close enough to pass within a lap
 PRESSED = 2.5  # seconds: close enough for an undercut
 
 
-def stop_losses(view: View) -> list[tuple[int, float, float]]:
-    """(status, seconds lost, seconds of it before the line) for every tyre change.
+def stop_losses(view: View) -> list[tuple[int, float, float, int]]:
+    """(status, seconds lost, seconds of it before the line, car) for every tyre change.
 
     Losses are against cars that stayed out on both the in-lap and the lap after it.
     """
@@ -41,7 +41,7 @@ def stop_losses(view: View) -> list[tuple[int, float, float]]:
                       - np.median(taken[others] - laps * pace[others]))
                 for taken, laps in ((spent, 2), (first, 1))]
         if np.isfinite(lost).all():
-            found.append((lane_status(view, row, lap), *lost))
+            found.append((lane_status(view, row, lap), *lost, row))
     return found
 
 
@@ -74,18 +74,18 @@ class PitLoss:
 
     def add(self, weekend: Weekend) -> None:
         meta, losses = weekend.race.meta, stop_losses(weekend.race.full)
-        green = np.array([loss for status, loss, _ in losses if status == GREEN])
+        green = np.array([loss for status, loss, *_ in losses if status == GREEN])
         if len(green) >= 4:
             middle = np.median(green)
             fine = green[green < middle + SLOW_STOP]
             self.green.add(middle, max(fine.var(), 0.25) / len(fine) * 1.6, meta.year,
                            meta.circuit)
             self.errors.append(green[green < middle + NOT_A_STOP] - middle)
-            early = np.median([part for status, _, part in losses if status == GREEN]) / middle
+            early = np.median([part for status, _, part, _ in losses if status == GREEN]) / middle
             self.early.add(float(np.clip(early, 0, 1)), 0.05 ** 2, meta.year, meta.circuit)
         usual = self.green.predict(meta.year, meta.circuit)[0]
         for kind in (VSC, SC):
-            cheap = [loss / usual for status, loss, _ in losses if status == kind]
+            cheap = [loss / usual for status, loss, *_ in losses if status == kind]
             if len(cheap) >= 3:
                 self.share[kind].append(float(np.clip(np.median(cheap), 0.1, 1.2)))
 
@@ -231,12 +231,17 @@ class Passing:
             self.circuit.add(shift, 1 / (y.sum() + 1), *group)
         self.circuit.refit()
 
-    def sample(self, weekend: Weekend, worlds: int, rng: np.random.Generator) -> np.ndarray:
-        """Weights [world, 3] for this race. An unseen passing system stays fully uncertain."""
+    def expected(self, weekend: Weekend) -> tuple[float, float]:
+        """How much easier passing is here than usual (log odds), and how unsure that is."""
         system = self.systems.get(weekend.season.passing_system, -1)
         shift, variance = self.circuit.predict(system, weekend.race.meta.circuit)
+        return shift, float(np.sqrt(variance))
+
+    def sample(self, weekend: Weekend, worlds: int, rng: np.random.Generator) -> np.ndarray:
+        """Weights [world, 3] for this race. An unseen passing system stays fully uncertain."""
+        shift, spread = self.expected(weekend)
         drawn = np.tile(self.weights, (worlds, 1))
-        drawn[:, 0] += shift + rng.standard_normal(worlds) * np.sqrt(variance)
+        drawn[:, 0] += shift + rng.standard_normal(worlds) * spread
         return drawn
 
 

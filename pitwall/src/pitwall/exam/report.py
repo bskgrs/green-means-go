@@ -6,7 +6,7 @@ import numpy as np
 import polars as pl
 
 from pitwall.data.race import DECISION_DELAY
-from pitwall.exam import behaviour
+from pitwall.exam import behaviour, tables
 from pitwall.exam.results import Results
 from pitwall.exam.score import SMALL, Difference, by_race, compare, interval
 from pitwall.exam.select import RAW, RIVALS
@@ -18,7 +18,7 @@ NAMES = {
     "mean_of_5": "mean of last 5 clean laps*", "smoothed": "smoothed clean laps*",
     "same_order": "order stays", "tyre_logistic": "gap and tyre regression",
     "hierarchical": "hierarchical only", "simulator": "simulation only",
-    "sequence": "network only", "engine": "engine"}
+    "sequence": "network only", "pair_network": "pair network only", "engine": "engine"}
 KIND = {target: kind for kind, targets in KINDS.items() for target in targets}
 UNIT = {"error": "s", "crps": "s", "brier": "", "right": ""}
 START, END = "<!-- results:start -->", "<!-- results:end -->"
@@ -27,8 +27,8 @@ START, END = "<!-- results:start -->", "<!-- results:end -->"
 class Report:
     """All sections for one exam folder."""
 
-    def __init__(self, folder: Path) -> None:
-        self.results = Results(folder)
+    def __init__(self, folder: Path, hidden: tuple[str, ...] = ()) -> None:
+        self.results = Results(folder, hidden)
         self.seen = set(self.results.json("circuits_before"))
         self.table = self.results.table("forecasts")
 
@@ -258,15 +258,19 @@ class Report:
         races = neutral["order"].n_unique()
         lost = self.results.json("lost")
         sections = [
+            ("Main measure: who is ahead, 5, 10 and 15 laps equal",
+             tables.main_measure(self.results, NAMES, self.results.json("looked_at"))),
+            ("Against the engine this one replaces", tables.against_old(self.results)),
             ("A. Lap time", self.pace()), ("B. Uncertainty", self.intervals()),
             ("C1. Who is ahead later", self.order()),
             ("C2. Simulation given the real stop laps (not used for any choice)", self.undercut()),
             ("D. Known right answers", self.known()),
             ("E. Calls in real races (a team's choice is not the right answer)",
              self.behaviour_lines()),
-            ("F. Adapting", self.adaptation()),
+            ("F. Adapting", [*self.adaptation(), "", *tables.by_number(self.results)]),
             (f"G. C1 with the safety car out ({races} races"
              + (", too few for a verdict)" if races < SMALL else ")"), self.order(neutral)),
+            ("Finish and next stop", tables.finish(self.results)),
             ("Main results without the undated tyre records", [
                 "The tyre records carry no publication time, so here no forecast sees those of "
                 "its own race, in the exam year or in the past races it learned from. Tyre "
@@ -275,6 +279,16 @@ class Report:
             ("Ingredients on their own", self.parts()),
             ("Questions that could not be measured", [
                 f"Lap time: {_counts(lost['car'])}.", "", f"Pairs: {_counts(lost['pair'])}."])]
+        if looked_at := self.results.json("looked_at"):
+            rest = Report(self.results.folder, tuple(looked_at))
+            if len(rest.table):
+                sections.append((
+                    f"Without the races looked at before ({', '.join(looked_at)})",
+                    ["The main measure above is split the same way. Calls, undercuts, adapting, "
+                     "the safety-car table, the results without tyre records and the ingredients "
+                     "are given for all races only.", "",
+                     *tables.against_old(rest.results), "", *rest.pace(), *rest.intervals(), "",
+                     *rest.order(), "", *tables.finish(rest.results)]))
         lines = [f"# {title}", "", "Every race weighs the same. Differences are engine minus the "
                  "best simple rival on the same questions; 95 % intervals resample whole races "
                  "10,000 times. The best rival is picked after the fact, in the rival's favour. "
@@ -289,7 +303,7 @@ class Report:
 
     def summary(self) -> list[tuple[str, str, str, str, str]]:
         """Rows of the README table: (exam, question, engine, rival, verdict)."""
-        rows = []
+        rows = tables.summary(self.results, self.results.json("looked_at"))
         for target, ahead, measure, exam, what in (
                 *((PACE_ANY, h, "error", "A", f"lap time in {h} laps, all laps, error (s)")
                   for h in HORIZONS[PACE_ANY]),
@@ -364,9 +378,16 @@ def readme_table(reports: dict[str, Report]) -> str:
     for year in found:
         head += [f"{year} engine", f"{year} simple rival", f"{year} result"]
     lines = [_row(*head), _rule(len(head))]
+    # A season with races seen before has one more row of the main measure.
+    longest = max(found.values(), key=len, default=[])
+    for rows in found.values():
+        rows[:0] = [("main", longest[0][1], "-", "-", "-")] * (len(longest) - len(rows))
     for rows in zip(*found.values(), strict=True):
         question = rows[0][1] if len({r[1] for r in rows}) == 1 else rows[0][1].split(" (")[0]
         lines.append(_row(rows[0][0], question, *(cell for r in rows for cell in r[2:])))
+    if any("primary" in row[1] for row in longest):
+        lines += ["", "Only the row marked primary leaves out the races whose data were looked at "
+                  "before the exam. Every other row counts all races."]
     return "\n".join(lines)
 
 

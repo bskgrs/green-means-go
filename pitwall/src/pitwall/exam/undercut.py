@@ -14,7 +14,9 @@ import numpy as np
 
 from pitwall.data.race import GREEN, Race
 from pitwall.data.store import Store, Weekend
+from pitwall.exam.resume import once
 from pitwall.exam.walk import worker_pool
+from pitwall.forecast import ForecastError
 from pitwall.sim.engine import Racing
 from pitwall.sim.race import Order, simulate
 
@@ -77,6 +79,8 @@ def ask(racing: Racing, weekend: Weekend, a: int, b: int, first: int, second: in
                    for row, lap in zip(rows, (first, second), strict=True))
     end = second + SETTLED
     cross = simulate(grid, world, plan, end, rng, orders)[:, :, end]
+    if not np.isfinite(cross[:, rows]).all():  # `<` would quietly read as "behind"
+        raise ForecastError(f"{weekend.key}: no simulated finish of an undercut on lap {first}")
     return float((cross[:, rows[0]] < cross[:, rows[1]]).mean())
 
 
@@ -96,7 +100,9 @@ def _job(job: Path, where: tuple) -> tuple[list[dict], Counter]:
     return rows, lost
 
 
-def run(store: Store, year: int, workers: int, history: list[int]) -> Iterator[tuple]:
+def run(store: Store, year: int, workers: int, history: list[int],
+        done: Path | None = None) -> Iterator[tuple]:
+    """Races found in the folder `done` are not simulated again."""
     racing = Racing()
     racing.fit([store.weekend(y, s) for y in history for s in store.races(y)])
     with worker_pool(workers) as pool, TemporaryDirectory() as folder:
@@ -104,7 +110,8 @@ def run(store: Store, year: int, workers: int, history: list[int]) -> Iterator[t
         for session in store.races(year):
             job = Path(folder) / f"{session['session_key']}.pickle"
             job.write_bytes(pickle.dumps(racing))
-            waiting.append(pool.submit(_job, job, (store.root, store.folder, year, session)))
+            waiting.append(pool.submit(once, done and done / job.name, _job, job,
+                                       (store.root, store.folder, year, session)))
             racing.update(store.weekend(year, session))
         for done in waiting:
             yield done.result()

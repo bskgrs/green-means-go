@@ -1,0 +1,161 @@
+year = 2020  # for training only: races from TracingInsights, see src/pitwall/data/history.py
+
+[compounds]  # softest first; roles, not the names on the tyres
+dry = ["SOFT", "MEDIUM", "HARD"]
+wet = ["INTERMEDIATE", "WET"]
+source = "https://www.fia.com/sites/default/files/2020_formula_1_sporting_regulations_-_iss_14_-_2020-11-23.pdf"
+
+[passing]
+system = "drs"
+source = "https://www.fia.com/sites/default/files/2020_formula_1_sporting_regulations_-_iss_14_-_2020-11-23.pdf"
+
+[[rules]]
+type = "min_dry_compounds"
+value = 2
+source = "https://www.fia.com/sites/default/files/2020_formula_1_sporting_regulations_-_iss_14_-_2020-11-23.pdf"
+
+# Until 2021 the first ten had to start on the tyres of their best lap in Q2. The engine does
+# not know that rule: it concerns the first set only, which is read from the race itself.
+
+# Scheduled distance as in the official timing.
+[[circuits]]
+name = "Spielberg"
+laps = 71
+date = "2020-07-05"  # two races here this season
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2020-austrian-grand-prix---preview/"
+[[circuits]]
+name = "Spielberg"
+laps = 71
+date = "2020-07-12"  # two races here this season
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2020_Styrian_Grand_Prix"
+[[circuits]]
+name = "Hungaroring"
+laps = 70
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2020-hungarian-grand-prix---preview/"
+[[circuits]]
+name = "Silverstone"
+laps = 52
+date = "2020-08-02"  # two races here this season
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2020-british-grand-prix---preview/"
+[[circuits]]
+name = "Silverstone"
+laps = 52
+date = "2020-08-09"  # two races here this season
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/70th_Anniversary_Grand_Prix"
+[[circuits]]
+name = "Catalunya"
+laps = 66
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2020-spanish-grand-prix---preview/"
+[[circuits]]
+name = "Spa-Francorchamps"
+laps = 44
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2020-belgian-grand-prix---preview/"
+[[circuits]]
+name = "Monza"
+laps = 53
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2020-italian-grand-prix--preview/"
+[[circuits]]
+name = "Mugello"
+laps = 59
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2020-tuscan-grand-prix--preview/"
+[[circuits]]
+name = "Sochi"
+laps = 53
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2020-russian-grand-prix---preview/"
+[[circuits]]
+name = "Nürburgring"
+laps = 60
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2020-eifel-grand-prix---preview/"
+[[circuits]]
+name = "Algarve International Circuit"
+laps = 66
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2020-portugal-grand-prix---preview/"
+[[circuits]]
+name = "Imola"
+laps = 63
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2020-emilia-romagna-grand-prix---preview/"
+[[circuits]]
+name = "Istanbul"
+laps = 58
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2020-turkish-grand-prix--preview/"
+[[circuits]]
+name = "Sakhir"
+laps = 57
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2020-bahrain-grand-prix--preview/"
+[[circuits]]
+name = "Sakhir Outer Track"
+laps = 87
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2020_Sakhir_Grand_Prix"
+[[circuits]]
+name = "Yas Marina Circuit"
+laps = 55
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2020-abu-dhabi-grand-prix---preview/"
+
+# id: the same for a renamed team. power_unit: who built it, whatever the badge says.
+[[teams]]
+name = "Mercedes"
+id = "mercedes"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2020%20Portuguese%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Ferrari"
+id = "ferrari"
+power_unit = "Ferrari"
+source = "https://www.fia.com/sites/default/files/decision-document/2020%20Portuguese%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Red Bull Racing"
+id = "red_bull"
+power_unit = "Honda"
+source = "https://www.fia.com/sites/default/files/decision-document/2020%20Portuguese%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "McLaren"
+id = "mclaren"
+power_unit = "Renault"
+source = "https://www.fia.com/sites/default/files/decision-document/2020%20Portuguese%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Williams"
+id = "williams"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2020%20Portuguese%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Haas F1 Team"
+id = "haas"
+power_unit = "Ferrari"
+source = "https://www.fia.com/sites/default/files/decision-document/2020%20Portuguese%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Racing Point"
+id = "silverstone_team"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2020%20Portuguese%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Renault"
+id = "enstone"
+power_unit = "Renault"
+source = "https://www.fia.com/sites/default/files/decision-document/2020%20Portuguese%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "AlphaTauri"
+id = "faenza"
+power_unit = "Honda"
+source = "https://www.fia.com/sites/default/files/decision-document/2020%20Portuguese%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Alfa Romeo Racing"
+id = "hinwil"
+power_unit = "Ferrari"
+source = "https://www.fia.com/sites/default/files/decision-document/2020%20Portuguese%20Grand%20Prix%20-%20Entry%20List.pdf"

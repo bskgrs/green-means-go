@@ -7,7 +7,7 @@ When a row becomes known is stated here again, on purpose not imported from `dat
 
 import pickle
 from collections.abc import Iterator
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, fields, replace
 
 import numpy as np
 import polars as pl
@@ -17,7 +17,10 @@ from pitwall.data.store import Weekend
 from pitwall.decide.call import Strategist
 from pitwall.exam.questions import PAIR_EVERY, car_question, pair_question
 from pitwall.exam.select import Chosen, combined
+from pitwall.features import Describer
 from pitwall.forecast import Forecast, Model
+from pitwall.models.finish import Finish, Sheet, at_moment, describe
+from pitwall.models.form import Form
 from pitwall.models.mixture import Mixture
 from pitwall.sim.engine import Racing
 
@@ -26,7 +29,8 @@ NONSENSE = ("RED", "SAFETY CAR DEPLOYED", "PIT ENTRY CLOSED", "CHEQUERED", "Trac
 SHARES = (0.2, 0.45, 0.7)  # of the race distance: moments that are checked
 FIELDS = ("start", "lap_time", "cross", "done", "inlap", "outlap", "lane", "compound", "age",
           "changed", "fitted_age", "lap_status", "gap_ahead", "clean", "running", "status",
-          "status_changes", "pit_open", "finished", "raining", "wet")
+          "status_changes", "pit_open", "finished", "raining", "wet", "sectors", "speeds",
+          "led_through", "place")
 
 
 def cut(tables: dict[str, pl.DataFrame], session: int, now, rng: np.random.Generator | None,
@@ -73,12 +77,15 @@ def _cut_laps(laps: pl.DataFrame, now, rng: np.random.Generator | None) -> pl.Da
     early, late = laps.filter(started), laps.filter(~started)
     open_ = early.filter(~over)
     size = len(open_)
-    # The length of a lap still being driven: gone, or a wrong one that also ends later.
+    # What is measured on a lap still being driven, its sectors and speeds too: gone, or wrong.
+    measured = [name for name, kind in laps.schema.items() if kind.is_float()]
     if rng is None:
-        value = pl.lit(None, dtype=pl.Float64)
-        return pl.concat([early.filter(over), open_.with_columns(value.alias("lap_duration"))])
+        return pl.concat([early.filter(over), open_.with_columns(
+            pl.lit(None, dtype=laps.schema[name]).alias(name) for name in measured)])
     running = (now - open_["date_start"]).dt.total_microseconds() / 1e6
-    wrong = (running + rng.uniform(10, 500, size)).alias("lap_duration")
+    wrong = [pl.Series(name, rng.uniform(0, 400, size)).cast(laps.schema[name])
+             for name in measured if name != "lap_duration"]
+    wrong.append((running + rng.uniform(10, 500, size)).alias("lap_duration"))  # ends later
     return pl.concat([early.filter(over), open_.with_columns(wrong), _garble(late, rng)])
 
 
@@ -151,10 +158,11 @@ class Learned:
 
     @classmethod
     def of(cls, models: dict[str, Model], racing: Racing, mixture: Mixture | None = None,
-           chosen: Chosen | None = None) -> "Learned":
-        return cls(pickle.dumps((models, racing, mixture, chosen)))
+           chosen: Chosen | None = None, finish: tuple[Finish, Form] | None = None) -> "Learned":
+        return cls(pickle.dumps((models, racing, mixture, chosen, finish)))
 
-    def copy(self) -> tuple[dict[str, Model], Racing, Mixture | None, Chosen | None]:
+    def copy(self) -> tuple[dict[str, Model], Racing, Mixture | None, Chosen | None,
+                            tuple[Finish, Form] | None]:
         return pickle.loads(self.state)
 
 
@@ -175,7 +183,7 @@ def check(weekend: Weekend, tables: dict[str, pl.DataFrame], learned: Learned) -
     closest followers in the front, middle and rear of the field, on laps where the exam asks.
     """
     race, meta = weekend.race, weekend.race.meta
-    result = Check(weekend.key, 0, 0, 0, 0, [])
+    result = Check(weekend.key, 0, 0, 0, 0, _grid_problems(weekend, tables, learned))
     for i, share in enumerate(SHARES):
         lap = PAIR_EVERY * max(1, round(share * meta.laps / PAIR_EVERY))
         order = np.argsort(race.full.cross[:, lap])
@@ -207,10 +215,29 @@ def check(weekend: Weekend, tables: dict[str, pl.DataFrame], learned: Learned) -
     return result
 
 
+def _grid_problems(weekend: Weekend, tables: dict[str, pl.DataFrame],
+                   learned: Learned) -> list[str]:
+    """The forecast before the start, with the whole race deleted or garbled."""
+    if not learned.copy()[-1]:
+        return []
+    meta = weekend.race.meta
+    now = pl.select(pl.from_epoch(pl.lit(round(meta.start * 1e6)), "us")
+                    .dt.replace_time_zone("UTC")).item()
+    said = []
+    for rng in (False, None, np.random.default_rng(3)):
+        other = weekend if rng is False else replace(
+            weekend, race=Race(meta, cut(tables, meta.session_key, now, rng)))
+        _, racing, _, _, (model, form) = learned.copy()  # models remember what they were asked
+        said.append(list(_told(describe(other, racing, form, {0: True}), model)))
+    return [f"{weekend.key} on the grid, race {name}: {label}"
+            for name, answers in (("deleted", said[1]), ("garbled", said[2]))
+            for (label, a), (_, b) in zip(said[0], answers, strict=True) if not _same(a, b)]
+
+
 def _answers(weekend: Weekend, time: float, lap: int, row: int,
              learned: Learned) -> Iterator[tuple[str, object]]:
     """Everything the exam would derive at this moment: view, questions, forecasts, call."""
-    models, racing, mixture, chosen = learned.copy()
+    models, racing, mixture, chosen, finish = learned.copy()
     race = weekend.race
     view: View = race.at(time)
     for name in FIELDS:
@@ -230,6 +257,23 @@ def _answers(weekend: Weekend, time: float, lap: int, row: int,
             for target, values in combined(mixture, chosen, kind, said).items():
                 yield f"forecast engine {target}", values
     yield "call", Strategist(racing).decide(weekend, view, row).as_dict()
+    if finish:
+        yield from _finish(weekend, view, racing, *finish)
+
+
+def _finish(weekend: Weekend, view: View, racing: Racing, model: Finish,
+            form: Form) -> Iterator[tuple[str, object]]:
+    """Place, retirement and next stop of every running car."""
+    yield from _told(at_moment(Describer(weekend, racing, form), view, np.random.default_rng(1)),
+                     model)
+
+
+def _told(sheet: Sheet, model: Finish) -> Iterator[tuple[str, object]]:
+    for field in fields(sheet):
+        yield f"feature finish {field.name}", getattr(sheet, field.name)
+    for name, forecast in model.ahead(sheet).items():
+        for target, values in forecast.items():
+            yield f"forecast finish {name} {target}", values
 
 
 def _same(a: object, b: object) -> bool:

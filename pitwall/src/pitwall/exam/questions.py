@@ -6,7 +6,16 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from pitwall.data.race import GREEN, RED, SC, Race, View
-from pitwall.forecast import AHEAD, GAP, PACE, PACE_ANY, PACE_HORIZONS, PAIR_HORIZONS, Moment
+from pitwall.forecast import (
+    AHEAD,
+    GAP,
+    PACE,
+    PACE_ANY,
+    PACE_HORIZONS,
+    PAIR_HORIZONS,
+    WHO_STOPPED,
+    Moment,
+)
 
 MIN_CLEAN_LAPS = 3  # laps a car must have shown before its pace is asked
 PAIR_EVERY = 5
@@ -103,9 +112,24 @@ def pair_sheet(race: Race, hide_stints: bool = False, every: int = PAIR_EVERY,
             rows.append([_gap_answer(full, moment.row, behind, lap + h, sheet.lost)
                          for h in PAIR_HORIZONS])
     gaps = np.array(rows, dtype=float).reshape(-1, len(PAIR_HORIZONS))
-    sheet.answers = {AHEAD: np.where(np.isfinite(gaps), gaps > 0, np.nan), GAP: gaps}
+    sheet.answers = {AHEAD: np.where(np.isfinite(gaps), gaps > 0, np.nan), GAP: gaps,
+                     WHO_STOPPED: who_stopped(full, sheet.moments)}
     sheet.safety_car = np.array(neutral, dtype=bool)
     return sheet
+
+
+def who_stopped(full: View, moments: list[Moment]) -> np.ndarray:
+    """[question, horizon]: 0 nobody came in, 1 only the front car, 2 only the one behind,
+    3 both and the front car not later, 4 both and the one behind first."""
+    never, reach = 99, PAIR_HORIZONS[-1]
+    found = np.zeros((len(moments), len(PAIR_HORIZONS)), dtype=int)
+    for i, m in enumerate(moments):
+        laps = full.inlap[[m.row, m.behind], m.lap + 1:m.lap + reach + 1]
+        front, behind = np.where(laps.any(1), laps.argmax(1) + 1, never)
+        for h, ahead in enumerate(PAIR_HORIZONS):
+            a, b = front <= ahead, behind <= ahead
+            found[i, h] = (3 if front <= behind else 4) if a and b else a + 2 * b
+    return found
 
 
 def _gap_answer(full, front: int, behind: int, lap: int, lost: Counter) -> float:

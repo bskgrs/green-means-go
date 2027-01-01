@@ -2,20 +2,24 @@
 
 import json
 from collections.abc import Iterator
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
 import numpy as np
 
 from pitwall.exam.record import Record, mix
-from pitwall.forecast import AHEAD, HORIZONS, KINDS, Forecast, crps
+from pitwall.forecast import AHEAD, GAP, HORIZONS, KINDS, PACE, Forecast, crps, require_finite
 from pitwall.models.mixture import Mixture, Settings
+from pitwall.models.stack import READER
 
 RIVALS = {"car": ("last_lap", "mean_of_5", "smoothed"), "pair": ("same_order", "tyre_logistic")}
 RAW = "last_lap_driven"  # shown in the report as a rival, never part of a mixture
+VARIABLES = "variables"  # no forecast: the inputs of a stacked one
 STRUCTURE = ("hierarchical", "simulator")
 NETWORK = ("sequence",)
 MODELS = (*RIVALS["car"], *RIVALS["pair"], *STRUCTURE, *NETWORK)
+# Settled on past races, one family of models per target (docs/LOG.md). Who is ahead: `Stack`.
+PLAIN = {GAP: ("simulator", "sequence"), PACE: ("hierarchical", "sequence")}
 TIE = 0.005  # candidates this close (relative loss) are equal: the simpler one wins
 
 
@@ -57,6 +61,8 @@ class Chosen:
     def load(cls, path: Path) -> "Chosen":
         raw = json.loads(path.read_text())
         one = raw["candidate"]
+        if "stacked" not in one["settings"]:
+            raise ValueError(f"{path} was chosen for an earlier engine. Run `pitwall select`.")
         return cls(Candidate(one["name"], tuple(one["members"]), Settings(**one["settings"])),
                    raw["fallback"])
 
@@ -75,7 +81,7 @@ def combined(mixture: Mixture, chosen: Chosen, kind: str,
              said: dict[str, Forecast]) -> Forecast:
     """The engine's forecast from those of single models, without learning anything."""
     members = {name: said[name] for name in chosen.candidate.members if name in said}
-    return with_fallback(mixture.combine(kind, members), chosen, kind, said)
+    return with_fallback(mixture.combine(kind, members, said.get(VARIABLES)), chosen, kind, said)
 
 
 def with_fallback(mixed: Forecast, chosen: Chosen, kind: str,
@@ -89,6 +95,9 @@ def losses(records: list[Record], model: str) -> dict[str, np.ndarray]:
     found = {target: [] for targets in KINDS.values() for target in targets}
     for record in records:
         for kind, targets in KINDS.items():
+            if model in record.forecasts[kind]:
+                require_finite(model, kind, record.forecasts[kind][model],
+                               f"at {record.year} {record.circuit}")
             for target in targets if model in record.forecasts[kind] else ():
                 truth, said = record.answers[kind][target], record.forecasts[kind][model][target]
                 loss = (said - truth) ** 2 if target == AHEAD else crps(said, truth)
@@ -97,6 +106,16 @@ def losses(records: list[Record], model: str) -> dict[str, np.ndarray]:
                     found[target].append(np.where(known, loss, 0).sum(0) / known.sum(0))
     return {t: np.nanmean(v, axis=0) if v else np.full(len(HORIZONS[t]), np.nan)
             for t, v in found.items()}
+
+
+def recipe(rule: Chosen) -> Chosen:
+    """The engine: the winner of each target. The mixture found by `select` keeps the rest."""
+    found = rule.candidate
+    if missing := {name for names in PLAIN.values() for name in names} - set(found.members):
+        raise ValueError(f"The chosen mixture lacks {', '.join(sorted(missing))}.")
+    settings = replace(found.settings, stacked=True, plain=PLAIN)
+    return Chosen(Candidate(f"per target; rest {found.name}", (*found.members, READER), settings),
+                  {t: m for t, m in rule.fallback.items() if t != AHEAD and t not in PLAIN})
 
 
 def select(records: list[Record], year: int) -> tuple[Chosen, list[dict]]:

@@ -36,6 +36,8 @@ def trained(store: Store, year: int, circuit: str) -> Racing:
 
 def call_for(store: Store, year: int, circuit: str, driver: str, lap: int,
              results: Path) -> Call:
+    if lap < 1:
+        raise SystemExit(f"Lap {lap}: a call needs at least one completed lap.")
     racing = trained(store, year, circuit)
     session = next(s for s in store.races(year) if s["circuit_short_name"] == circuit)
     weekend = store.weekend(year, session)

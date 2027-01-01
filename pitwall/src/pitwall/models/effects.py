@@ -1,7 +1,7 @@
 """Season-adaptive prior for the lap-time tracker: hierarchy over races plus practice runs."""
 
 from collections.abc import Callable
-from dataclasses import astuple
+from dataclasses import replace
 
 import numpy as np
 import polars as pl
@@ -24,6 +24,7 @@ from pitwall.models.tracker import (
 
 LONG_RUN = 6  # laps in a practice run before it says something about wear
 MIN_RUNS = 3
+FITTED = ("lap", "track_step", "car_step", "shared_lap")  # noise levels learned from races
 
 
 def practice_wear(weekend: Weekend) -> np.ndarray:
@@ -174,18 +175,21 @@ class RaceEffects:
 
 
 def fit_noise(views: list[View], start: Noise) -> Noise:
-    """Noise levels that best predict each lap from the laps before it."""
+    """`start` with the FITTED levels that best predict each lap from the laps before it."""
     dry = [v for v in views if not (v.compound[:, 1:] >= DRY).any()][-10:]
     if not dry:
         return start
     prior = WIDE_MEAN, np.diag(WIDE_SD ** 2)
 
+    def fitted(log: np.ndarray) -> Noise:
+        return replace(start, **dict(zip(FITTED, np.exp(log).tolist(), strict=True)))
+
     def loss(log: np.ndarray) -> float:
-        noise = Noise(*np.exp(log), start.wet_step)
+        noise = fitted(log)
         return sum(-track(v, *prior, noise).evidence for v in dry)
 
-    found = minimize(loss, np.log(astuple(start)[:4]), method="Nelder-Mead",
+    found = minimize(loss, np.log([getattr(start, name) for name in FITTED]), method="Nelder-Mead",
                      options={"maxiter": 90, "xatol": 0.05, "fatol": 1.0})
-    return Noise(*np.exp(found.x), start.wet_step)
+    return fitted(found.x)
 
 

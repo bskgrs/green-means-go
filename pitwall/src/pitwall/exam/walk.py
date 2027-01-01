@@ -13,7 +13,8 @@ import numpy as np
 
 from pitwall.data.store import Store, Weekend
 from pitwall.exam.questions import Sheet, car_sheet, pair_sheet
-from pitwall.forecast import MODELS, Forecast, Model, Moment, Paper
+from pitwall.exam.resume import keep, kept
+from pitwall.forecast import MODELS, Forecast, Model, Moment, Paper, require_finite
 from pitwall.models import load_all
 
 SHEETS: dict[str, Callable] = {"car": car_sheet, "pair": pair_sheet}
@@ -67,26 +68,39 @@ class Walk:
         for model in self.models.values():
             model.fit(self.finished)
 
-    def run(self, years: list[int], learn: bool = True, fit: bool = True) -> Iterator[Result]:
+    def run(self, years: list[int], learn: bool = True, fit: bool = True,
+            state: Path | None = None) -> Iterator[Result]:
         """Yield every race of `years` with forecasts made before the race was learned from.
 
-        With `fit` False the caller has already called `fit` for the (only) season.
+        With `fit` False the caller has already called `fit` for the (only) season. `state` is a
+        file that holds the race in hand, its forecasts and the models that made them. With it a
+        run that was cut off yields that race again, from the file, and goes on from there.
         """
+        races = [(year, session) for year in years for session in self.store.races(year)]
+        first, said = 0, None
+        if state and state.exists():
+            first, self.models, said = kept(state)
+            if learn:
+                self.finished += [self.store.weekend(*race) for race in races[:first]]
         with worker_pool(self.workers) as pool, TemporaryDirectory() as folder:
-            for year in years:
-                if fit:
+            for i, (year, session) in enumerate(races[first:], first):
+                if fit and said is None and (i == 0 or races[i - 1][0] != year):
                     self.fit()
-                for session in self.store.races(year):
-                    weekend = self.store.weekend(year, session)
-                    result = Result(weekend, {kind: make(weekend.race, self.hide)
-                                              for kind, make in SHEETS.items()})
+                weekend = self.store.weekend(year, session)
+                result = Result(weekend, {kind: make(weekend.race, self.hide)
+                                          for kind, make in SHEETS.items()})
+                if said is None:
                     job = Path(folder) / f"{session['session_key']}.pickle"
                     where = (self.store.root, self.store.folder, year, session)
                     self._ask(pool, job, where, result)
-                    yield result
-                    if learn:
-                        self._learn(result)
-                        self.finished.append(weekend)
+                    if state:
+                        keep(state, (i, self.models, result.forecasts))
+                else:
+                    result.forecasts, said = said, None
+                yield result
+                if learn:
+                    self._learn(result)
+                    self.finished.append(weekend)
 
     def _ask(self, pool: ProcessPoolExecutor, job: Path, where: tuple, result: Result) -> None:
         batched = {n for n, m in self.models.items() if getattr(m, "batched", False)}
@@ -110,6 +124,14 @@ class Walk:
                     key: np.concatenate([part[name][key] for part in done])
                     for key in done[0][name]}
         job.unlink()
+        self._check(result)
+
+    def _check(self, result: Result) -> None:
+        for name, kinds in result.forecasts.items():
+            if getattr(self.models[name], "silent", False):
+                continue  # not trained yet: it says so with nan for the whole race
+            for kind, forecast in kinds.items():
+                require_finite(name, kind, forecast, f"at {result.weekend.key}")
 
     def _learn(self, result: Result) -> None:
         for name, model in self.models.items():

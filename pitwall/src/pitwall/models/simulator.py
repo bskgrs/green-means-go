@@ -13,6 +13,7 @@ from pitwall.forecast import (
     P90,
     PAIR_HORIZONS,
     Forecast,
+    ForecastError,
     Moment,
     Paper,
     Residuals,
@@ -80,4 +81,8 @@ class Simulator:
         cross = simulate(self.racing.grid(weekend, view, cars, plan), world, plan, final, rng)
         front, behind = np.searchsorted(cars, [moment.row, moment.behind])
         laps = moment.lap + np.array(PAIR_HORIZONS)
-        return cross[:, behind][:, laps] - cross[:, front][:, laps]
+        gaps = cross[:, behind][:, laps] - cross[:, front][:, laps]
+        if not np.isfinite(gaps).all():  # `gaps > 0` would quietly read as "surely passed"
+            raise ForecastError(f"{weekend.key}: no simulated gap between cars {moment.row} and "
+                                f"{moment.behind} after lap {moment.lap}")
+        return gaps

@@ -8,7 +8,9 @@ dependencies = [
     "httpx>=0.28",
     "numpy>=2.2",
     "polars>=1.30",
+    "scikit-learn>=1.10",
     "scipy>=1.15",
+    "threadpoolctl>=3.5",
 ]
 
 [project.optional-dependencies]

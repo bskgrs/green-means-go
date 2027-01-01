@@ -38,6 +38,22 @@ def penalty_open(view: View, row: int) -> bool:
     return any(time > since for time in _penalties(view).get(row, []))
 
 
+def penalties_open(view: View) -> tuple[np.ndarray, np.ndarray]:
+    """Per car: seconds to serve at the next stop, and whether an extra stop is owed."""
+    seconds, extra = np.zeros(len(view.done)), np.zeros(len(view.done), dtype=bool)
+    for row in range(len(view.done)):
+        stops = np.flatnonzero(view.inlap[row])
+        since = view.cross[row, stops[-1]] if len(stops) else -np.inf
+        since = max([since, *(time for time, car in view.race.served
+                              if car == row and time + FEED_LAG <= view.time)])
+        seconds[row] = sum(s for time, car, s in view.race.owed
+                           if car == row and since < time <= view.time - FEED_LAG)
+        extra[row] = any(car == row and no_stop and not served
+                         and since < time <= view.time - FEED_LAG
+                         for time, car, no_stop, served in view.race.penalties)
+    return seconds, extra
+
+
 def _kind(view: View, row: int, lap: int) -> str:
     if not view.changed[row, lap + 1]:
         return THROUGH

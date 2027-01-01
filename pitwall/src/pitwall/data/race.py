@@ -25,6 +25,12 @@ UNKNOWN = -1
 DRY = 3  # compounds are indexed softest slick to hardest slick, then wet-weather tyres
 
 # A drive-through or stop-and-go is served without touching the tyres.
+SERVED = re.compile(r"PENALTY SERVED .*PENALTY FOR CAR (\d+)")
+OWED = re.compile(r"(\d+) SECOND TIME PENALTY FOR CAR (\d+)")
+SECTORS = ("duration_sector_1", "duration_sector_2", "duration_sector_3")
+SPEEDS = ("i1_speed", "i2_speed", "st_speed")
+WEATHER = ("track_temperature", "air_temperature", "humidity", "wind_speed", "pressure")
+PRACTICE_OVER = 3 * 3600.0  # weather older than this before the start is from another session
 PENALTY = re.compile(r"(SECOND TIME|DRIVE THROUGH|STOP.{0,3}GO) PENALTY FOR CAR (\d+)")
 
 OFFSET_WINDOW = 10  # laps used to average out the jitter of OpenF1 lap start times
@@ -44,6 +50,13 @@ class Meta:
 
 def seconds(column: pl.Series, origin: float) -> np.ndarray:
     return column.dt.epoch("us").cast(pl.Float64).to_numpy() / 1e6 - origin
+
+
+def _columns(table: pl.DataFrame, names: tuple[str, ...]) -> np.ndarray:
+    """[name, row]; a column the table does not have is nan."""
+    return np.array([table[name].cast(pl.Float64).fill_null(np.nan).to_numpy()
+                     if name in table.columns else np.full(table.height, np.nan)
+                     for name in names]).reshape(len(names), table.height)
 
 
 class Race:
@@ -66,6 +79,12 @@ class Race:
         weather = own["weather"].drop_nulls("date").sort("date")
         self.weather_time = seconds(weather["date"], meta.start)
         self.rain = weather["rainfall"].fill_null(0).to_numpy() > 0
+        self.weather = _columns(weather, WEATHER)
+        before = tables["weather"].drop_nulls("date")
+        before = before.filter(seconds(before["date"], meta.start) < -PRACTICE_OVER)
+        warm = _columns(before, WEATHER[:1])[0]
+        self.practice_track_temperature = float(np.nanmean(warm)) if np.isfinite(warm).any() \
+            else np.nan
         self._grid(own["position"])
 
     def _index(self, table: pl.DataFrame) -> np.ndarray:
@@ -81,6 +100,9 @@ class Race:
         ok = (rows >= 0) & (laps >= 1) & (laps <= self.size)
         self.lap_start[rows[ok], laps[ok]] = seconds(table["date_start"], self.meta.start)[ok]
         self.lap_time[rows[ok], laps[ok]] = table["lap_duration"].to_numpy()[ok]
+        self.sectors, self.speeds = (np.full((3, *shape), np.nan) for _ in range(2))
+        for target, names in ((self.sectors, SECTORS), (self.speeds, SPEEDS)):
+            target[:, rows[ok], laps[ok]] = _columns(table, names)[:, ok]
 
     def _pits(self, table: pl.DataFrame) -> None:
         table = table.drop_nulls(["date", "lap_number"]).sort("date")
@@ -118,16 +140,23 @@ class Race:
             if match and int(match[2]) in cars:
                 self.penalties.append((time, cars[int(match[2])], match[1] != "SECOND TIME",
                                        "PENALTY SERVED" in text))
+        # Seconds to be served at the next stop, and the moments a penalty was served.
+        self.owed = [(time, cars[int(m[2])], float(m[1])) for time, _, _, text in self.control
+                     if (m := OWED.search(text)) and int(m[2]) in cars
+                     and "PENALTY SERVED" not in text]
+        self.served = [(time, cars[int(m[1])]) for time, _, _, text in self.control
+                       if (m := SERVED.search(text)) and int(m[1]) in cars]
 
     def _grid(self, table: pl.DataFrame) -> None:
-        """Last published position before the start; nan when unknown."""
+        """Last published position before the start, nan when unknown, and all published ones."""
         self.grid = np.full(len(self.numbers), np.nan)
-        table = table.drop_nulls("date").sort("date")
-        rows = self._index(table)
-        early = seconds(table["date"], self.meta.start) <= 0
-        for row, position in zip(rows[early], table["position"].to_numpy()[early], strict=True):
-            if row >= 0:
-                self.grid[row] = position
+        table = table.drop_nulls(["date", "position"]).sort("date")
+        rows, times = self._index(table), seconds(table["date"], self.meta.start)
+        self.places = [(time, row, place) for time, row, place in zip(
+            times, rows, table["position"].to_numpy(), strict=True) if row >= 0]
+        for time, row, place in self.places:
+            if time <= 0:
+                self.grid[row] = place
 
     def at(self, time: float, hide_stints: bool = False) -> "View":
         if not np.isfinite(time):
@@ -159,6 +188,9 @@ class View:
         self._tyres(hide_stints)
         past = race.weather_time + FEED_LAG <= time
         self.raining = bool(past.any() and race.rain[past][-3:].any())
+        ended = np.isfinite(self.lap_time)  # published with the lap
+        self.sectors = np.where(ended, race.sectors, np.nan)
+        self.speeds = np.where(ended, race.speeds, np.nan)
 
     def _crossings(self) -> np.ndarray:
         """Line crossing times: summed lap times, anchored to the average of recent starts.
@@ -306,6 +338,20 @@ class View:
         return next(s for since, s in reversed(self.status_changes) if since <= time)
 
     @cached_property
+    def place(self) -> np.ndarray:
+        """Latest published place of every car; nan for all while only the grid is published.
+
+        Newer than the last line crossing: it follows the cars around the lap.
+        """
+        result, live = np.full(len(self.done), np.nan), False
+        for time, row, place in self.race.places:
+            if time + FEED_LAG > self.time:
+                break
+            result[row] = place
+            live |= time > 0
+        return result if live else result * np.nan
+
+    @cached_property
     def gap_ahead(self) -> np.ndarray:
         """Seconds to the car in front at the start of each lap, comparing equal lap numbers."""
         begin = np.full(self.cross.shape, np.nan)
@@ -346,6 +392,31 @@ class View:
         for lap in np.flatnonzero(good.any(0)):
             median[lap] = np.median(self.lap_time[good[:, lap], lap])
         return good & (self.lap_time < 1.07 * median)
+
+    @cached_property
+    def weather(self) -> dict[str, float]:
+        """Latest published weather, and how the track temperature has moved."""
+        race = self.race
+        known = np.flatnonzero(race.weather_time + FEED_LAG <= self.time)
+        names = ("track_temp", "air_temp", "humidity", "wind", "pressure")
+        now = race.weather[:, known[-1]] if len(known) else np.full(len(names), np.nan)
+
+        def track_at(time: float) -> float:
+            past = known[race.weather_time[known] <= time]
+            return race.weather[0, past[-1]] if len(past) else np.nan
+
+        return dict(zip(names, now, strict=True)) | {
+            "rain": float(self.raining),
+            "track_since_start": now[0] - track_at(0.0),
+            "track_last_20": now[0] - track_at(self.time - 1200),
+            "track_vs_practice": now[0] - race.practice_track_temperature}
+
+    @cached_property
+    def retired(self) -> np.ndarray:
+        """Cars whose last lap ended before the winner finished. Only for a finished race."""
+        rows, laps = np.arange(len(self.done)), self.done.max()
+        finish = np.nanmin(self.cross[:, laps]) if laps else np.inf
+        return ~(self.cross[rows, self.done] >= finish)
 
     def decision_time(self, row: int, lap: int) -> float:
         """When a call for the lap after `lap` is made for this car."""

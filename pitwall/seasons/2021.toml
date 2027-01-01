@@ -1,0 +1,179 @@
+year = 2021  # for training only: races from TracingInsights, see src/pitwall/data/history.py
+
+[compounds]  # softest first; roles, not the names on the tyres
+dry = ["SOFT", "MEDIUM", "HARD"]
+wet = ["INTERMEDIATE", "WET"]
+source = "https://www.fia.com/sites/default/files/2021_formula_1_sporting_regulations_-_iss_13_-_2021-12-08.pdf"
+
+[passing]
+system = "drs"
+source = "https://www.fia.com/sites/default/files/2021_formula_1_sporting_regulations_-_iss_13_-_2021-12-08.pdf"
+
+[[rules]]
+type = "min_dry_compounds"
+value = 2
+source = "https://www.fia.com/sites/default/files/2021_formula_1_sporting_regulations_-_iss_13_-_2021-12-08.pdf"
+
+# Until 2021 the first ten had to start on the tyres of their best lap in Q2. The engine does
+# not know that rule: it concerns the first set only, which is read from the race itself.
+
+# Scheduled distance as in the official timing.
+[[circuits]]
+name = "Sakhir"
+laps = 56
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-bahrain-grand-prix--preview/"
+[[circuits]]
+name = "Imola"
+laps = 63
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-emilia-romagna-grand-prix---preview/"
+[[circuits]]
+name = "Algarve International Circuit"
+laps = 66
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2021_Portuguese_Grand_Prix"
+[[circuits]]
+name = "Catalunya"
+laps = 66
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-spanish-grand-prix--preview/"
+[[circuits]]
+name = "Monte Carlo"
+laps = 78
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-monaco-grand-prix--preview/"
+[[circuits]]
+name = "Baku"
+laps = 51
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-azerbaijan-grand-prix--preview-0/"
+[[circuits]]
+name = "Paul Ricard"
+laps = 53
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-french-grand-prix---preview/"
+[[circuits]]
+name = "Spielberg"
+laps = 71
+date = "2021-06-27"  # two races here this season
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-styrian-and-austrian-grand-prix--preview/"
+[[circuits]]
+name = "Spielberg"
+laps = 71
+date = "2021-07-04"  # two races here this season
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2021_Austrian_Grand_Prix"
+[[circuits]]
+name = "Silverstone"
+laps = 52
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2021_British_Grand_Prix"
+[[circuits]]
+name = "Hungaroring"
+laps = 70
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-hungarian-grand-prix---preview/"
+[[circuits]]
+name = "Zandvoort"
+laps = 72
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-dutch-grand-prix--preview/"
+[[circuits]]
+name = "Monza"
+laps = 53
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-italian-grand-prix--preview/"
+[[circuits]]
+name = "Sochi"
+laps = 53
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-russian-grand-prix---preview/"
+[[circuits]]
+name = "Istanbul"
+laps = 58
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-turkish-grand-prix---preview/"
+[[circuits]]
+name = "Austin"
+laps = 56
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-united-states-grand-prix---preview/"
+[[circuits]]
+name = "Mexico City"
+laps = 71
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-mexican-grand-prix--preview/"
+[[circuits]]
+name = "Interlagos"
+laps = 71
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-brazilian-grand-prix--preview/"
+[[circuits]]
+name = "Lusail"
+laps = 57
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-qatar-grand-prix---preview/"
+[[circuits]]
+name = "Jeddah"
+laps = 50
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-saudi-arabia-grand-prix---preview/"
+[[circuits]]
+name = "Yas Marina Circuit"
+laps = 58
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2021-abu-dhabi-grand-prix--preview/"
+
+# id: the same for a renamed team. power_unit: who built it, whatever the badge says.
+[[teams]]
+name = "Mercedes"
+id = "mercedes"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2021%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Ferrari"
+id = "ferrari"
+power_unit = "Ferrari"
+source = "https://www.fia.com/sites/default/files/decision-document/2021%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Red Bull Racing"
+id = "red_bull"
+power_unit = "Honda"
+source = "https://www.fia.com/sites/default/files/decision-document/2021%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "McLaren"
+id = "mclaren"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2021%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Williams"
+id = "williams"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2021%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Haas F1 Team"
+id = "haas"
+power_unit = "Ferrari"
+source = "https://www.fia.com/sites/default/files/decision-document/2021%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Aston Martin"
+id = "silverstone_team"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2021%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Alpine"
+id = "enstone"
+power_unit = "Renault"
+source = "https://www.fia.com/sites/default/files/decision-document/2021%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "AlphaTauri"
+id = "faenza"
+power_unit = "Honda"
+source = "https://www.fia.com/sites/default/files/decision-document/2021%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Alfa Romeo Racing"
+id = "hinwil"
+power_unit = "Ferrari"
+source = "https://www.fia.com/sites/default/files/decision-document/2021%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"

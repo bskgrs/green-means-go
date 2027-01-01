@@ -1,0 +1,134 @@
+year = 2018  # for training only: races from TracingInsights, see src/pitwall/data/history.py
+
+[compounds]  # softest first; roles, not the names on the tyres
+dry = ["SOFT", "MEDIUM", "HARD"]
+wet = ["INTERMEDIATE", "WET"]
+source = "https://www.fia.com/sites/default/files/1-2018_sporting_regulations_2018-07-17.pdf"
+
+[passing]
+system = "drs"
+source = "https://www.fia.com/sites/default/files/1-2018_sporting_regulations_2018-07-17.pdf"
+
+[[rules]]
+type = "min_dry_compounds"
+value = 2
+source = "https://www.fia.com/sites/default/files/1-2018_sporting_regulations_2018-07-17.pdf"
+
+# Until 2021 the first ten had to start on the tyres of their best lap in Q2. The engine does
+# not know that rule: it concerns the first set only, which is read from the race itself.
+
+# Scheduled distance as in the official timing. The compounds of 2018 have no C-number: not nominated here.
+[[circuits]]
+name = "Shanghai"
+laps = 56
+[[circuits]]
+name = "Baku"
+laps = 51
+[[circuits]]
+name = "Catalunya"
+laps = 66
+[[circuits]]
+name = "Monte Carlo"
+laps = 78
+[[circuits]]
+name = "Montreal"
+laps = 70
+[[circuits]]
+name = "Paul Ricard"
+laps = 53
+[[circuits]]
+name = "Spielberg"
+laps = 71
+[[circuits]]
+name = "Silverstone"
+laps = 52
+[[circuits]]
+name = "Hockenheim"
+laps = 67
+[[circuits]]
+name = "Hungaroring"
+laps = 70
+[[circuits]]
+name = "Spa-Francorchamps"
+laps = 44
+[[circuits]]
+name = "Monza"
+laps = 53
+[[circuits]]
+name = "Singapore"
+laps = 61
+[[circuits]]
+name = "Sochi"
+laps = 53
+[[circuits]]
+name = "Suzuka"
+laps = 53
+[[circuits]]
+name = "Austin"
+laps = 56
+[[circuits]]
+name = "Mexico City"
+laps = 71
+[[circuits]]
+name = "Interlagos"
+laps = 71
+[[circuits]]
+name = "Yas Marina Circuit"
+laps = 55
+
+# id: the same for a renamed team. power_unit: who built it, whatever the badge says.
+[[teams]]
+name = "Mercedes"
+id = "mercedes"
+power_unit = "Mercedes"
+source = "https://en.wikipedia.org/wiki/2018_Formula_One_World_Championship"
+[[teams]]
+name = "Ferrari"
+id = "ferrari"
+power_unit = "Ferrari"
+source = "https://en.wikipedia.org/wiki/2018_Formula_One_World_Championship"
+[[teams]]
+name = "Red Bull Racing"
+id = "red_bull"
+power_unit = "Renault"
+source = "https://en.wikipedia.org/wiki/2018_Formula_One_World_Championship"
+[[teams]]
+name = "McLaren"
+id = "mclaren"
+power_unit = "Renault"
+source = "https://en.wikipedia.org/wiki/2018_Formula_One_World_Championship"
+[[teams]]
+name = "Williams"
+id = "williams"
+power_unit = "Mercedes"
+source = "https://en.wikipedia.org/wiki/2018_Formula_One_World_Championship"
+[[teams]]
+name = "Haas F1 Team"
+id = "haas"
+power_unit = "Ferrari"
+source = "https://en.wikipedia.org/wiki/2018_Formula_One_World_Championship"
+[[teams]]
+name = "Force India"
+id = "silverstone_team"
+power_unit = "Mercedes"
+source = "https://en.wikipedia.org/wiki/2018_Formula_One_World_Championship"
+[[teams]]
+name = "Racing Point"
+id = "silverstone_team"
+power_unit = "Mercedes"
+source = "https://en.wikipedia.org/wiki/2018_Formula_One_World_Championship"
+[[teams]]
+name = "Renault"
+id = "enstone"
+power_unit = "Renault"
+source = "https://en.wikipedia.org/wiki/2018_Formula_One_World_Championship"
+[[teams]]
+name = "Toro Rosso"
+id = "faenza"
+power_unit = "Honda"
+source = "https://en.wikipedia.org/wiki/2018_Formula_One_World_Championship"
+[[teams]]
+name = "Sauber"
+id = "hinwil"
+power_unit = "Ferrari"
+source = "https://en.wikipedia.org/wiki/2018_Formula_One_World_Championship"

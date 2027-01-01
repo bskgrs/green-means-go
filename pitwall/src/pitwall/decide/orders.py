@@ -1,11 +1,12 @@
 """Compare pit orders for one car by simulating the rest of the race under the same luck."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 
 import numpy as np
 
 from pitwall.data.race import DRY, GREEN
+from pitwall.decide.believe import Belief, world_weights
 from pitwall.sim.plan import FORBIDDEN, Plan, TyreWorld
 from pitwall.sim.race import Grid, Order, World, simulate
 
@@ -31,10 +32,15 @@ class Comparison:
     cost: np.ndarray  # [option, world]
     place: np.ndarray  # [option, world] finishing position among the simulated cars
     seconds: np.ndarray  # [option, world] race time
+    weight: np.ndarray  # [world] with mean 1: how well a world agrees with the forecast
+
+    def mean(self, values: np.ndarray) -> np.ndarray:
+        """Over worlds, the last axis."""
+        return (values * self.weight).mean(-1)
 
     @property
     def best(self) -> int:
-        return int(self.cost.mean(1).argmin())
+        return int(self.mean(self.cost).argmin())
 
 
 def shortlist(tyres: TyreWorld, plan: Plan, grid: Grid, car: int, now_open: bool,
@@ -74,7 +80,7 @@ def shortlist(tyres: TyreWorld, plan: Plan, grid: Grid, car: int, now_open: bool
 
 
 def compare(options: list[Option], grid: Grid, world: World, plan: Plan, car: int,
-            place_value: float, seed: int) -> Comparison:
+            place_value: float, seed: int, beliefs: Sequence[Belief] = ()) -> Comparison:
     """Simulate every option in every world to the flag."""
     copies, worlds = len(options), len(world.base)
     stacked = _repeat(world, copies)
@@ -87,19 +93,21 @@ def compare(options: list[Option], grid: Grid, world: World, plan: Plan, car: in
     shape = (copies, worlds)
     seconds = mine.reshape(shape)
     place = place.reshape(shape).astype(float)
-    return Comparison(options, seconds + place_value * place, place, seconds)
+    return Comparison(options, seconds + place_value * place, place, seconds,
+                      world_weights(list(beliefs), grid, world, plan, seed))
 
 
 def finalists(first: Comparison, now: int) -> list[Option]:
     """Best orders of the first round, always with something else to do on the current lap."""
-    ranked = [first.options[i] for i in np.argsort(first.cost.mean(1))]
+    ranked = [first.options[i] for i in np.argsort(first.mean(first.cost))]
     chosen = ranked[:FINALISTS]
     chosen += [o for o in ranked if o.lap == now][:2] + [o for o in ranked if o.lap != now][:1]
     return list(dict.fromkeys(chosen))
 
 
 def choose(tyres: TyreWorld, plan: Plan, grid: Grid, car: int, sample: Callable[[int], World],
-           place_value: float, now_open: bool, seed: int) -> tuple[Comparison, Comparison] | None:
+           place_value: float, now_open: bool, seed: int,
+           beliefs: Sequence[Belief] = ()) -> tuple[Comparison, Comparison] | None:
     """Two rounds: many orders in few worlds, then the best ones in many. None if no legal plan.
 
     `sample(n)` draws n possible truths.
@@ -107,9 +115,11 @@ def choose(tyres: TyreWorld, plan: Plan, grid: Grid, car: int, sample: Callable[
     options = shortlist(tyres, plan, grid, car, now_open)
     if not options:
         return None
-    first = compare(options, grid, sample(FIRST_WORLDS), plan, car, place_value, seed)
+    first = compare(options, grid, sample(FIRST_WORLDS), plan, car, place_value, seed,
+                    beliefs)
     chosen = finalists(first, int(grid.done[car]) + 1)
-    return first, compare(chosen, grid, sample(FINAL_WORLDS), plan, car, place_value, seed + 1)
+    return first, compare(chosen, grid, sample(FINAL_WORLDS), plan, car, place_value, seed + 1,
+                          beliefs)
 
 
 def _repeat(world: World, copies: int) -> World:

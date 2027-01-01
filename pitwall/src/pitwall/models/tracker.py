@@ -69,13 +69,18 @@ class Tracked:
 
     def lap_time(self, row: int, compound: int, age: float, ahead: int,
                  dirty: float = 0.0) -> tuple[float, float]:
-        """Mean and standard deviation of a green lap `ahead` laps from now."""
+        """Mean and standard deviation of a green lap `ahead` laps from now.
+
+        `ahead` is zero or negative for a lapped car: the leader has already run that lap. The
+        uncertainty grows with the distance either way.
+        """
         x = self.design(row, compound, age, dirty)
         x[TREND] = ahead
-        kept = self.noise.fade ** ahead
+        distance = abs(ahead)
+        kept = self.noise.fade ** distance
         x[(SHARED + len(x)) // 2 + row] = kept
         steps = self.noise.spell ** 2 * (1 - kept ** 2) / (1 - self.noise.fade ** 2)
-        steps += ahead * (self.noise.track_step ** 2 + self.noise.car_step ** 2)
+        steps += distance * (self.noise.track_step ** 2 + self.noise.car_step ** 2)
         variance = x @ self.cov @ x + steps + self.noise.lap ** 2 + self.noise.shared_lap ** 2
         return float(x @ self.mean), float(np.sqrt(variance) * self.scale)
 

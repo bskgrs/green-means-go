@@ -97,12 +97,13 @@ class Strategist:
         call.planned_lap = chosen.lap or None
         call.window = _window(first, final, chosen)
         if rivals:
-            other = min(rivals, key=lambda i: final.cost[i].mean())
+            other = min(rivals, key=lambda i: final.mean(final.cost[i]))
             total = final.cost[other] - final.cost[final.best]
             call.alternative = _describe(final.options[other], lap, names)
-            call.gain_seconds = float((final.seconds[other] - final.seconds[final.best]).mean())
-            call.gain_places = float((final.place[other] - final.place[final.best]).mean())
-            call.gain_total, call.spread = float(total.mean()), float(total.std())
+            call.gain_seconds = float(final.mean(final.seconds[other] - final.seconds[final.best]))
+            call.gain_places = float(final.mean(final.place[other] - final.place[final.best]))
+            call.gain_total = float(final.mean(total))
+            call.spread = float(np.sqrt(final.mean((total - call.gain_total) ** 2)))
         call.reason = _reason(view, row, lap, chosen, call, tyres, tyre)
         if view.compound[row, lap] < 0:
             call.conditions.append(
@@ -126,7 +127,7 @@ def _window(first: Comparison, final: Comparison, chosen: Option) -> tuple[int, 
         return None
     costs: dict[int, float] = {}
     for result in (first, final):  # the second round is more precise and overrides the first
-        mean = result.cost.mean(1)
+        mean = result.mean(result.cost)
         laps = {o.lap for o in result.options if o.lap != NO_STOP}
         costs |= {lap: min(c for o, c in zip(result.options, mean, strict=True) if o.lap == lap)
                   - mean.min() for lap in laps}

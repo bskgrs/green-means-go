@@ -208,6 +208,7 @@ if torch is not None:
 
         def _train(self, steps: int, rate: float, race_weights: np.ndarray) -> None:
             rng = np.random.default_rng(len(self.data))
+            torch.manual_seed(len(self.data))  # dropout: whatever else ran before in this process
             packs = {kind: self._pack(kind, race_weights) for kind in KINDS}
             self.network.train()
             tune = torch.optim.AdamW(self.network.parameters(), rate, weight_decay=1e-3)

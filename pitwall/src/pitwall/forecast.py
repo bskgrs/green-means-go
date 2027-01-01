@@ -17,6 +17,11 @@ PAIR_HORIZONS = (5, 10, 15)
 # Targets: lap time if the car stays on this tyre under green, lap time whatever happens,
 # whether the car in front is still in front, and the gap to the car behind (seconds).
 PACE, PACE_ANY, AHEAD, GAP = "pace", "pace_any", "ahead", "gap"
+# Not targets: the variables of each question [question, variable], and whether the car behind has
+# got past since the line, by the live places [question]; nan without a live feed.
+ROWS, PASSED = "rows", "passed"
+# An answer nobody is asked for: which of the two stopped first within each horizon.
+WHO_STOPPED = "who_stopped"
 KINDS = {"car": (PACE, PACE_ANY), "pair": (AHEAD, GAP)}
 HORIZONS = {PACE: PACE_HORIZONS, PACE_ANY: PACE_HORIZONS, AHEAD: PAIR_HORIZONS,
             GAP: PAIR_HORIZONS}
@@ -65,6 +70,24 @@ class Model(Protocol):
 
     def predict(self, weekend: Weekend, kind: str, moments: list[Moment]) -> Forecast:
         """Answer from `moment.view` only; `weekend` supplies rules and practice."""
+
+
+class ForecastError(ValueError):
+    """A model answered with something that is not a number."""
+
+
+def require_finite(name: str, kind: str, forecast: Forecast, where: str = "") -> None:
+    """Every question gets an answer: one that is not finite is an error, never a gap.
+
+    A gap would drop the question for this model only, and make it look better than the others.
+    """
+    for target in KINDS[kind]:
+        if target in forecast:
+            said = np.isfinite(forecast[target])
+            bad = ~said.all(axis=tuple(range(1, said.ndim)))
+            if bad.any():
+                raise ForecastError(f"{name} gave no finite {target} for {bad.sum()} of "
+                                    f"{len(bad)} questions {where}".rstrip())
 
 
 MODELS: dict[str, type] = {}

@@ -4,7 +4,19 @@ from dataclasses import dataclass, field
 
 import numpy as np
 
-from pitwall.forecast import AHEAD, HORIZONS, KINDS, P10, P50, P90, Forecast, crps
+from pitwall.forecast import (
+    AHEAD,
+    HORIZONS,
+    KINDS,
+    P10,
+    P50,
+    P90,
+    WHO_STOPPED,
+    Forecast,
+    crps,
+    require_finite,
+)
+from pitwall.models.stack import READER, Stack
 
 WATCHED = 5  # races looked at by the drift alarm
 SAFE = (0.70, 0.92)  # share of results inside P10-P90 that raises no alarm
@@ -19,6 +31,8 @@ class Settings:
     floor: float = 0.03  # no model is ever written off
     restart: float = 0.3  # share of what was learned that a new season keeps
     equal: bool = False  # ignore the losses: plain average, as a reference
+    stacked: bool = False  # who is ahead comes from `Stack` instead of the average
+    plain: dict[str, tuple[str, ...]] = field(default_factory=dict)  # target -> equal mean of these
 
 
 @dataclass
@@ -29,6 +43,7 @@ class Mixture:
     losses: dict[tuple[str, str], np.ndarray] = field(default_factory=dict)
     inside: dict[str, list[np.ndarray]] = field(default_factory=dict)
     widen: dict[str, np.ndarray] = field(default_factory=dict)
+    stack: Stack = field(default_factory=Stack)
 
     def new_season(self) -> None:
         for key in self.losses:
@@ -36,6 +51,11 @@ class Mixture:
 
     def weights(self, target: str, names: list[str]) -> np.ndarray:
         """[model, horizon], summing to one over models."""
+        if target in self.settings.plain:
+            used = np.isin(names, self.settings.plain[target])
+            if used.sum() != len(self.settings.plain[target]):
+                raise ValueError(f"{target} needs {self.settings.plain[target]}, got {names}.")
+            return np.repeat(used[:, None] / used.sum(), len(HORIZONS[target]), 1)
         zero = np.zeros(len(HORIZONS[target]))
         total = np.array([self.losses.get((target, name), zero) for name in names])
         if self.settings.equal:
@@ -45,10 +65,17 @@ class Mixture:
         floor = self.settings.floor
         return floor + (1 - floor * len(names)) * share
 
-    def combine(self, kind: str, forecasts: dict[str, Forecast]) -> Forecast:
-        """`forecasts` holds this kind of forecast of each model that can answer it."""
-        names, result = sorted(forecasts), {}
+    def combine(self, kind: str, forecasts: dict[str, Forecast],
+                described: Forecast | None = None) -> Forecast:
+        """`forecasts` holds this kind of forecast of each model that can answer it.
+
+        `described` holds the variables of pair questions, needed when `stacked`.
+        """
+        names, result = sorted(set(forecasts) - {READER}), {}
         for target in KINDS[kind]:
+            if target == AHEAD and self.settings.stacked:
+                result[target] = self.stack.ahead(_needed(described), forecasts)
+                continue
             weights = self.weights(target, names)
             stacked = np.stack([forecasts[name][target] for name in names])
             if target == AHEAD:
@@ -61,10 +88,15 @@ class Mixture:
         return result
 
     def learn(self, kind: str, answers: dict[str, np.ndarray], forecasts: dict[str, Forecast],
-              mixed: Forecast) -> None:
+              mixed: Forecast, described: Forecast | None = None) -> None:
         """After a race: score what every model had said, relative to the field of models."""
+        names = sorted(set(forecasts) - {READER})
+        for name in names:
+            require_finite(name, kind, forecasts[name])
+        if self.settings.stacked and AHEAD in KINDS[kind]:
+            self.stack.learn(_needed(described), forecasts, answers[AHEAD], answers[WHO_STOPPED])
         for target in KINDS[kind]:
-            truth, names = answers[target], sorted(forecasts)
+            truth = answers[target]
             loss = np.array([_loss(target, forecasts[name][target], truth) for name in names])
             relative = loss / np.maximum(loss.mean(0), 1e-9) - 1
             relative = np.where(np.isfinite(relative), relative, 0.0)
@@ -101,8 +133,17 @@ class Mixture:
                 for h in np.flatnonzero(stretch > 1.001)]
 
 
+def _needed(described: Forecast | None) -> Forecast:
+    if not described:
+        raise ValueError("A stacked forecast needs the variables of every question.")
+    return described
+
+
 def _loss(target: str, forecast: np.ndarray, truth: np.ndarray) -> np.ndarray:
-    with np.errstate(all="ignore"):
-        if target == AHEAD:
-            return np.nanmean((forecast - truth) ** 2, axis=0)
-        return np.nanmean(crps(forecast, truth), axis=0)
+    """[horizon] Mean over the questions with an answer; nan where a race has none."""
+    with np.errstate(invalid="ignore"):
+        loss = (forecast - truth) ** 2 if target == AHEAD else crps(forecast, truth)
+    known = np.isfinite(loss)
+    count = known.sum(0)
+    return np.divide(np.where(known, loss, 0).sum(0), count, out=np.full(count.shape, np.nan),
+                     where=count > 0)
