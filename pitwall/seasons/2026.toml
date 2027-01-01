@@ -1,0 +1,118 @@
+year = 2026
+
+[compounds]  # softest first; roles, not Pirelli C-numbers
+dry = ["SOFT", "MEDIUM", "HARD"]
+wet = ["INTERMEDIATE", "WET"]
+source = "https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_07_-_2026-06-25.pdf"
+
+[passing]  # a change of system resets what was learned about overtaking
+system = "overtake_mode"
+source = "https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_07_-_2026-06-25.pdf"  # Article B7.2
+
+[[rules]]
+type = "min_dry_compounds"
+value = 2
+source = "https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_07_-_2026-06-25.pdf"  # Article B6.3.6
+
+# Monaco ran without the 2025 two-stop rule:
+# https://www.the-race.com/formula-1/monaco-two-stop-rule-dropped-after-2025-mess/
+
+[[rules]]
+type = "max_stint_laps"
+circuit = "Lusail"
+value = 27
+source = "https://www.formula1.com/en/latest/article/explained-why-theres-a-27-lap-limit-on-tyres-for-the-qatar-grand-prix.4oeu38BqJh1h7llxUeILBe"
+
+# Scheduled distance, published before the race
+[[circuits]]
+name = "Melbourne"
+laps = 58
+source = "https://www.formula1.com/en/racing/2026/australia"
+[[circuits]]
+name = "Suzuka"
+laps = 53
+source = "https://www.formula1.com/en/racing/2026/japan"
+[[circuits]]
+name = "Shanghai"
+laps = 56
+source = "https://www.formula1.com/en/racing/2026/china"
+[[circuits]]
+name = "Miami"
+laps = 57
+source = "https://www.formula1.com/en/racing/2026/miami"
+[[circuits]]
+name = "Monte Carlo"
+laps = 78
+source = "https://www.formula1.com/en/racing/2026/monaco"
+[[circuits]]
+name = "Catalunya"
+laps = 66
+source = "https://www.formula1.com/en/racing/2026/barcelona-catalunya"
+[[circuits]]
+name = "Montreal"
+laps = 70
+source = "https://www.formula1.com/en/racing/2026/canada"
+[[circuits]]
+name = "Spielberg"
+laps = 71
+source = "https://www.formula1.com/en/racing/2026/austria"
+[[circuits]]
+name = "Silverstone"
+laps = 52
+source = "https://www.formula1.com/en/racing/2026/great-britain"
+[[circuits]]
+name = "Spa-Francorchamps"
+laps = 44
+source = "https://www.formula1.com/en/racing/2026/belgium"
+[[circuits]]
+name = "Hungaroring"
+laps = 70
+source = "https://www.formula1.com/en/racing/2026/hungary"
+[[circuits]]
+name = "Zandvoort"
+laps = 72
+source = "https://www.formula1.com/en/racing/2026/netherlands"
+[[circuits]]
+name = "Monza"
+laps = 53
+source = "https://www.formula1.com/en/racing/2026/italy"
+[[circuits]]
+name = "Baku"
+laps = 51
+source = "https://www.formula1.com/en/racing/2026/azerbaijan"
+[[circuits]]
+name = "Singapore"
+laps = 62
+source = "https://www.formula1.com/en/racing/2026/singapore"
+[[circuits]]
+name = "Austin"
+laps = 56
+source = "https://www.formula1.com/en/racing/2026/united-states"
+[[circuits]]
+name = "Mexico City"
+laps = 71
+source = "https://www.formula1.com/en/racing/2026/mexico"
+[[circuits]]
+name = "Interlagos"
+laps = 71
+source = "https://www.formula1.com/en/racing/2026/brazil"
+[[circuits]]
+name = "Las Vegas"
+laps = 50
+source = "https://www.formula1.com/en/racing/2026/las-vegas"
+[[circuits]]
+name = "Lusail"
+laps = 57
+source = "https://www.formula1.com/en/racing/2026/qatar"
+[[circuits]]
+name = "Yas Marina Circuit"
+laps = 58
+source = "https://www.formula1.com/en/racing/2026/united-arab-emirates"
+[[circuits]]
+name = "Madring"
+laps = 57
+source = "https://www.formula1.com/en/racing/2026/spain"
+[[circuits]]
+name = "Kuala Lumpur"
+laps = 56
+source = "https://www.formula1.com/en/racing/2026/bahrain"

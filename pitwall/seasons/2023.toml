@@ -1,0 +1,114 @@
+year = 2023
+
+[compounds]  # softest first; roles, not Pirelli C-numbers
+dry = ["SOFT", "MEDIUM", "HARD"]
+wet = ["INTERMEDIATE", "WET"]
+source = "https://www.fia.com/sites/default/files/fia_2023_formula_1_sporting_regulations_-_issue_6_-_2023-08-31.pdf"
+
+[passing]  # a change of system resets what was learned about overtaking
+system = "drs"
+source = "https://www.fia.com/sites/default/files/fia_2023_formula_1_sporting_regulations_-_issue_6_-_2023-08-31.pdf"  # Article 22
+
+[feed]  # OpenF1 has no pit records for the races before Montreal
+without_pit_records = ["Sakhir", "Jeddah", "Melbourne", "Baku", "Miami", "Monte Carlo"]
+
+[[rules]]
+type = "min_dry_compounds"
+value = 2
+source = "https://www.fia.com/sites/default/files/fia_2023_formula_1_sporting_regulations_-_issue_6_-_2023-08-31.pdf"  # Article 30.5
+
+[[rules]]
+type = "max_stint_laps"
+circuit = "Lusail"
+value = 18
+source = "https://africa.espn.com/f1/story/_/id/38602140/fia-sets-tyre-usage-limit-qatar-gp-amid-safety-concerns"
+
+# Scheduled distance, published before the race
+[[circuits]]
+name = "Sakhir"
+laps = 57
+source = "https://www.formula1.com/en/racing/2023/bahrain"
+[[circuits]]
+name = "Jeddah"
+laps = 50
+source = "https://www.formula1.com/en/racing/2023/saudi-arabia"
+[[circuits]]
+name = "Melbourne"
+laps = 58
+source = "https://www.formula1.com/en/racing/2023/australia"
+[[circuits]]
+name = "Suzuka"
+laps = 53
+source = "https://www.formula1.com/en/racing/2023/japan"
+[[circuits]]
+name = "Miami"
+laps = 57
+source = "https://www.formula1.com/en/racing/2023/miami"
+[[circuits]]
+name = "Monte Carlo"
+laps = 78
+source = "https://www.formula1.com/en/racing/2023/monaco"
+[[circuits]]
+name = "Catalunya"
+laps = 66
+source = "https://www.formula1.com/en/racing/2023/spain"
+[[circuits]]
+name = "Montreal"
+laps = 70
+source = "https://www.formula1.com/en/racing/2023/canada"
+[[circuits]]
+name = "Spielberg"
+laps = 71
+source = "https://www.formula1.com/en/racing/2023/austria"
+[[circuits]]
+name = "Silverstone"
+laps = 52
+source = "https://www.formula1.com/en/racing/2023/great-britain"
+[[circuits]]
+name = "Spa-Francorchamps"
+laps = 44
+source = "https://www.formula1.com/en/racing/2023/belgium"
+[[circuits]]
+name = "Hungaroring"
+laps = 70
+source = "https://www.formula1.com/en/racing/2023/hungary"
+[[circuits]]
+name = "Zandvoort"
+laps = 72
+source = "https://www.formula1.com/en/racing/2023/netherlands"
+[[circuits]]
+name = "Monza"
+laps = 53
+source = "https://www.formula1.com/en/racing/2023/italy"
+[[circuits]]
+name = "Baku"
+laps = 51
+source = "https://www.formula1.com/en/racing/2023/azerbaijan"
+[[circuits]]
+name = "Singapore"
+laps = 62
+source = "https://www.formula1.com/en/racing/2023/singapore"
+[[circuits]]
+name = "Austin"
+laps = 56
+source = "https://www.formula1.com/en/racing/2023/united-states"
+[[circuits]]
+name = "Mexico City"
+laps = 71
+source = "https://www.formula1.com/en/racing/2023/mexico"
+[[circuits]]
+name = "Interlagos"
+laps = 71
+source = "https://www.formula1.com/en/racing/2023/brazil"
+[[circuits]]
+name = "Las Vegas"
+laps = 50
+source = "https://www.formula1.com/en/racing/2023/las-vegas"
+[[circuits]]
+name = "Lusail"
+laps = 57
+source = "https://www.formula1.com/en/racing/2023/qatar"
+[[circuits]]
+name = "Yas Marina Circuit"
+laps = 58
+source = "https://www.formula1.com/en/racing/2023/united-arab-emirates"

@@ -1,0 +1,113 @@
+year = 2024
+
+[compounds]  # softest first; roles, not Pirelli C-numbers
+dry = ["SOFT", "MEDIUM", "HARD"]
+wet = ["INTERMEDIATE", "WET"]
+source = "https://www.fia.com/sites/default/files/fia_2024_formula_1_sporting_regulations_-_issue_4_-_2024-02-13.pdf"
+
+[passing]  # a change of system resets what was learned about overtaking
+system = "drs"
+source = "https://www.fia.com/sites/default/files/fia_2024_formula_1_sporting_regulations_-_issue_4_-_2024-02-13.pdf"  # Article 22
+
+[[rules]]
+type = "min_dry_compounds"
+value = 2
+source = "https://www.fia.com/sites/default/files/fia_2024_formula_1_sporting_regulations_-_issue_4_-_2024-02-13.pdf"  # Article 30.5
+
+# Scheduled distance, published before the race
+[[circuits]]
+name = "Sakhir"
+laps = 57
+source = "https://www.formula1.com/en/racing/2024/bahrain"
+[[circuits]]
+name = "Jeddah"
+laps = 50
+source = "https://www.formula1.com/en/racing/2024/saudi-arabia"
+[[circuits]]
+name = "Melbourne"
+laps = 58
+source = "https://www.formula1.com/en/racing/2024/australia"
+[[circuits]]
+name = "Suzuka"
+laps = 53
+source = "https://www.formula1.com/en/racing/2024/japan"
+[[circuits]]
+name = "Shanghai"
+laps = 56
+source = "https://www.formula1.com/en/racing/2024/china"
+[[circuits]]
+name = "Miami"
+laps = 57
+source = "https://www.formula1.com/en/racing/2024/miami"
+[[circuits]]
+name = "Imola"
+laps = 63
+source = "https://www.formula1.com/en/racing/2024/emiliaromagna"
+[[circuits]]
+name = "Monte Carlo"
+laps = 78
+source = "https://www.formula1.com/en/racing/2024/monaco"
+[[circuits]]
+name = "Catalunya"
+laps = 66
+source = "https://www.formula1.com/en/racing/2024/spain"
+[[circuits]]
+name = "Montreal"
+laps = 70
+source = "https://www.formula1.com/en/racing/2024/canada"
+[[circuits]]
+name = "Spielberg"
+laps = 71
+source = "https://www.formula1.com/en/racing/2024/austria"
+[[circuits]]
+name = "Silverstone"
+laps = 52
+source = "https://www.formula1.com/en/racing/2024/great-britain"
+[[circuits]]
+name = "Spa-Francorchamps"
+laps = 44
+source = "https://www.formula1.com/en/racing/2024/belgium"
+[[circuits]]
+name = "Hungaroring"
+laps = 70
+source = "https://www.formula1.com/en/racing/2024/hungary"
+[[circuits]]
+name = "Zandvoort"
+laps = 72
+source = "https://www.formula1.com/en/racing/2024/netherlands"
+[[circuits]]
+name = "Monza"
+laps = 53
+source = "https://www.formula1.com/en/racing/2024/italy"
+[[circuits]]
+name = "Baku"
+laps = 51
+source = "https://www.formula1.com/en/racing/2024/azerbaijan"
+[[circuits]]
+name = "Singapore"
+laps = 62
+source = "https://www.formula1.com/en/racing/2024/singapore"
+[[circuits]]
+name = "Austin"
+laps = 56
+source = "https://www.formula1.com/en/racing/2024/united-states"
+[[circuits]]
+name = "Mexico City"
+laps = 71
+source = "https://www.formula1.com/en/racing/2024/mexico"
+[[circuits]]
+name = "Interlagos"
+laps = 71
+source = "https://www.formula1.com/en/racing/2024/brazil"
+[[circuits]]
+name = "Las Vegas"
+laps = 50
+source = "https://www.formula1.com/en/racing/2024/las-vegas"
+[[circuits]]
+name = "Lusail"
+laps = 57
+source = "https://www.formula1.com/en/racing/2024/qatar"
+[[circuits]]
+name = "Yas Marina Circuit"
+laps = 58
+source = "https://www.formula1.com/en/racing/2024/united-arab-emirates"
