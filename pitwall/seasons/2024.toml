@@ -1,0 +1,213 @@
+year = 2024
+
+[compounds]  # softest first; roles, not Pirelli C-numbers
+dry = ["SOFT", "MEDIUM", "HARD"]
+wet = ["INTERMEDIATE", "WET"]
+source = "https://www.fia.com/sites/default/files/fia_2024_formula_1_sporting_regulations_-_issue_4_-_2024-02-13.pdf"
+
+[passing]  # a change of system resets what was learned about overtaking
+system = "drs"
+source = "https://www.fia.com/sites/default/files/fia_2024_formula_1_sporting_regulations_-_issue_4_-_2024-02-13.pdf"  # Article 22
+
+[[rules]]
+type = "min_dry_compounds"
+value = 2
+source = "https://www.fia.com/sites/default/files/fia_2024_formula_1_sporting_regulations_-_issue_4_-_2024-02-13.pdf"  # Article 30.5
+
+# Scheduled distance, published before the race
+[[circuits]]
+name = "Sakhir"
+laps = 57
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Bahrain_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/bahrain"
+[[circuits]]
+name = "Jeddah"
+laps = 50
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Saudi_Arabian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/saudi-arabia"
+[[circuits]]
+name = "Melbourne"
+laps = 58
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Australian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/australia"
+[[circuits]]
+name = "Suzuka"
+laps = 53
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Japanese_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/japan"
+[[circuits]]
+name = "Shanghai"
+laps = 56
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Chinese_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/china"
+[[circuits]]
+name = "Miami"
+laps = 57
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Miami_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/miami"
+[[circuits]]
+name = "Imola"
+laps = 63
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://www.formula1.com/en/latest/article/what-tyres-will-the-teams-and-drivers-have-for-the-2024-emilia-romagna-grand.6H3BnwUVJrVFqcyQTukIXv"
+source = "https://www.formula1.com/en/racing/2024/emiliaromagna"
+[[circuits]]
+name = "Monte Carlo"
+laps = 78
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Monaco_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/monaco"
+[[circuits]]
+name = "Catalunya"
+laps = 66
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Spanish_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/spain"
+[[circuits]]
+name = "Montreal"
+laps = 70
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Canadian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/canada"
+[[circuits]]
+name = "Spielberg"
+laps = 71
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Austrian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/austria"
+[[circuits]]
+name = "Silverstone"
+laps = 52
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_British_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/great-britain"
+[[circuits]]
+name = "Spa-Francorchamps"
+laps = 44
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Belgian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/belgium"
+[[circuits]]
+name = "Hungaroring"
+laps = 70
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Hungarian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/hungary"
+[[circuits]]
+name = "Zandvoort"
+laps = 72
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Dutch_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/netherlands"
+[[circuits]]
+name = "Monza"
+laps = 53
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Italian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/italy"
+[[circuits]]
+name = "Baku"
+laps = 51
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Azerbaijan_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/azerbaijan"
+[[circuits]]
+name = "Singapore"
+laps = 62
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Singapore_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/singapore"
+[[circuits]]
+name = "Austin"
+laps = 56
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_United_States_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/united-states"
+[[circuits]]
+name = "Mexico City"
+laps = 71
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Mexico_City_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/mexico"
+[[circuits]]
+name = "Interlagos"
+laps = 71
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_S%C3%A3o_Paulo_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/brazil"
+[[circuits]]
+name = "Las Vegas"
+laps = 50
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Las_Vegas_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/las-vegas"
+[[circuits]]
+name = "Lusail"
+laps = 57
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Qatar_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/qatar"
+[[circuits]]
+name = "Yas Marina Circuit"
+laps = 58
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2024_Abu_Dhabi_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2024/united-arab-emirates"
+
+# id: the same for a renamed team. power_unit: who built it, whatever the badge says.
+[[teams]]
+name = "Mercedes"
+id = "mercedes"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2024%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Ferrari"
+id = "ferrari"
+power_unit = "Ferrari"
+source = "https://www.fia.com/sites/default/files/decision-document/2024%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Red Bull Racing"
+id = "red_bull"
+power_unit = "Honda"
+source = "https://www.fia.com/sites/default/files/decision-document/2024%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "McLaren"
+id = "mclaren"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2024%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Williams"
+id = "williams"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2024%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Haas F1 Team"
+id = "haas"
+power_unit = "Ferrari"
+source = "https://www.fia.com/sites/default/files/decision-document/2024%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Aston Martin"
+id = "silverstone_team"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2024%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Alpine"
+id = "enstone"
+power_unit = "Renault"
+source = "https://www.fia.com/sites/default/files/decision-document/2024%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "RB"
+id = "faenza"
+power_unit = "Honda"
+source = "https://www.fia.com/sites/default/files/decision-document/2024%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Kick Sauber"
+id = "hinwil"
+power_unit = "Ferrari"
+source = "https://www.fia.com/sites/default/files/decision-document/2024%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"

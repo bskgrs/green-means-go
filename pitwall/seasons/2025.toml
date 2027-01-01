@@ -1,0 +1,225 @@
+year = 2025
+
+[compounds]  # softest first; roles, not Pirelli C-numbers
+dry = ["SOFT", "MEDIUM", "HARD"]
+wet = ["INTERMEDIATE", "WET"]
+source = "https://www.fia.com/sites/default/files/fia_2025_formula_1_sporting_regulations_-_issue_1_-_2024-07-31.pdf"
+
+[passing]  # a change of system resets what was learned about overtaking
+system = "drs"
+source = "https://www.fia.com/sites/default/files/fia_2025_formula_1_sporting_regulations_-_issue_1_-_2024-07-31.pdf"  # Article 22
+
+[[rules]]
+type = "min_dry_compounds"
+value = 2
+source = "https://www.fia.com/sites/default/files/fia_2025_formula_1_sporting_regulations_-_issue_1_-_2024-07-31.pdf"  # Article 30.5
+
+[[rules]]
+type = "min_stops"
+circuit = "Monte Carlo"
+value = 2
+source = "https://www.motorsport.com/f1/news/fia-two-pitstop-strategy-monaco-gp/10698674/"
+
+[[rules]]
+type = "max_stint_laps"
+circuit = "Lusail"
+value = 25
+source = "https://www.williamsf1.com/posts/307a7087-7f0c-48ef-be67-a3cb8112c68d/the-qatar-gp-25-lap-tyre-limit-explained"
+
+# Scheduled distance, published before the race
+[[circuits]]
+name = "Sakhir"
+laps = 57
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Bahrain_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/bahrain"
+[[circuits]]
+name = "Jeddah"
+laps = 50
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Saudi_Arabian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/saudi-arabia"
+[[circuits]]
+name = "Melbourne"
+laps = 58
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Australian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/australia"
+[[circuits]]
+name = "Suzuka"
+laps = 53
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Japanese_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/japan"
+[[circuits]]
+name = "Shanghai"
+laps = 56
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Chinese_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/china"
+[[circuits]]
+name = "Miami"
+laps = 57
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Miami_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/miami"
+[[circuits]]
+name = "Imola"
+laps = 63
+nominated = [4, 5, 6]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/the-c6-to-make-its-debut-in-imola/"
+source = "https://www.formula1.com/en/racing/2025/emiliaromagna"
+[[circuits]]
+name = "Monte Carlo"
+laps = 78
+nominated = [4, 5, 6]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Monaco_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/monaco"
+[[circuits]]
+name = "Catalunya"
+laps = 66
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Spanish_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/spain"
+[[circuits]]
+name = "Montreal"
+laps = 70
+nominated = [4, 5, 6]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Canadian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/canada"
+[[circuits]]
+name = "Spielberg"
+laps = 71
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Austrian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/austria"
+[[circuits]]
+name = "Silverstone"
+laps = 52
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_British_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/great-britain"
+[[circuits]]
+name = "Spa-Francorchamps"
+laps = 44
+nominated = [1, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Belgian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/belgium"
+[[circuits]]
+name = "Hungaroring"
+laps = 70
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Hungarian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/hungary"
+[[circuits]]
+name = "Zandvoort"
+laps = 72
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Dutch_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/netherlands"
+[[circuits]]
+name = "Monza"
+laps = 53
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Italian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/italy"
+[[circuits]]
+name = "Baku"
+laps = 51
+nominated = [4, 5, 6]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Azerbaijan_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/azerbaijan"
+[[circuits]]
+name = "Singapore"
+laps = 62
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Singapore_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/singapore"
+[[circuits]]
+name = "Austin"
+laps = 56
+nominated = [1, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_United_States_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/united-states"
+[[circuits]]
+name = "Mexico City"
+laps = 71
+nominated = [2, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Mexico_City_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/mexico"
+[[circuits]]
+name = "Interlagos"
+laps = 71
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_S%C3%A3o_Paulo_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/brazil"
+[[circuits]]
+name = "Las Vegas"
+laps = 50
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Las_Vegas_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/las-vegas"
+[[circuits]]
+name = "Lusail"
+laps = 57
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Qatar_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/qatar"
+[[circuits]]
+name = "Yas Marina Circuit"
+laps = 58
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2025_Abu_Dhabi_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2025/united-arab-emirates"
+
+# id: the same for a renamed team. power_unit: who built it, whatever the badge says.
+[[teams]]
+name = "Mercedes"
+id = "mercedes"
+power_unit = "Mercedes"
+source = "https://www.fia.com/system/files/decision-document/2025_australian_grand_prix_-_entry_list_corrected_.pdf"
+[[teams]]
+name = "Ferrari"
+id = "ferrari"
+power_unit = "Ferrari"
+source = "https://www.fia.com/system/files/decision-document/2025_australian_grand_prix_-_entry_list_corrected_.pdf"
+[[teams]]
+name = "Red Bull Racing"
+id = "red_bull"
+power_unit = "Honda"
+source = "https://www.fia.com/system/files/decision-document/2025_australian_grand_prix_-_entry_list_corrected_.pdf"
+[[teams]]
+name = "McLaren"
+id = "mclaren"
+power_unit = "Mercedes"
+source = "https://www.fia.com/system/files/decision-document/2025_australian_grand_prix_-_entry_list_corrected_.pdf"
+[[teams]]
+name = "Williams"
+id = "williams"
+power_unit = "Mercedes"
+source = "https://www.fia.com/system/files/decision-document/2025_australian_grand_prix_-_entry_list_corrected_.pdf"
+[[teams]]
+name = "Haas F1 Team"
+id = "haas"
+power_unit = "Ferrari"
+source = "https://www.fia.com/system/files/decision-document/2025_australian_grand_prix_-_entry_list_corrected_.pdf"
+[[teams]]
+name = "Aston Martin"
+id = "silverstone_team"
+power_unit = "Mercedes"
+source = "https://www.fia.com/system/files/decision-document/2025_australian_grand_prix_-_entry_list_corrected_.pdf"
+[[teams]]
+name = "Alpine"
+id = "enstone"
+power_unit = "Renault"
+source = "https://www.fia.com/system/files/decision-document/2025_australian_grand_prix_-_entry_list_corrected_.pdf"
+[[teams]]
+name = "Racing Bulls"
+id = "faenza"
+power_unit = "Honda"
+source = "https://www.fia.com/system/files/decision-document/2025_australian_grand_prix_-_entry_list_corrected_.pdf"
+[[teams]]
+name = "Kick Sauber"
+id = "hinwil"
+power_unit = "Ferrari"
+source = "https://www.fia.com/system/files/decision-document/2025_australian_grand_prix_-_entry_list_corrected_.pdf"

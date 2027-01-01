@@ -1,0 +1,224 @@
+year = 2026
+# Seen before the exam: row counts and test files (Melbourne, Hungaroring, Yas Marina), news about
+# winners or stops (the others). Scored with all races and again without these.
+looked_at = ["Melbourne", "Hungaroring", "Yas Marina Circuit", "Madring", "Kuala Lumpur", "Zandvoort", "Monte Carlo"]
+
+[compounds]  # softest first; roles, not Pirelli C-numbers
+dry = ["SOFT", "MEDIUM", "HARD"]
+wet = ["INTERMEDIATE", "WET"]
+source = "https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_07_-_2026-06-25.pdf"
+
+[passing]  # a change of system resets what was learned about overtaking
+system = "overtake_mode"
+source = "https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_07_-_2026-06-25.pdf"  # Article B7.2
+
+[[rules]]
+type = "min_dry_compounds"
+value = 2
+source = "https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_b_sporting_-_iss_07_-_2026-06-25.pdf"  # Article B6.3.6
+
+# Monaco ran without the 2025 two-stop rule:
+# https://www.the-race.com/formula-1/monaco-two-stop-rule-dropped-after-2025-mess/
+
+[[rules]]
+type = "max_stint_laps"
+circuit = "Lusail"
+value = 27
+source = "https://www.formula1.com/en/latest/article/explained-why-theres-a-27-lap-limit-on-tyres-for-the-qatar-grand-prix.4oeu38BqJh1h7llxUeILBe"
+
+# Scheduled distance, published before the race
+[[circuits]]
+name = "Melbourne"
+laps = 58
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Australian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/australia"
+[[circuits]]
+name = "Suzuka"
+laps = 53
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Japanese_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/japan"
+[[circuits]]
+name = "Shanghai"
+laps = 56
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Chinese_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/china"
+[[circuits]]
+name = "Miami"
+laps = 57
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Miami_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/miami"
+[[circuits]]
+name = "Monte Carlo"
+laps = 78
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Monaco_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/monaco"
+[[circuits]]
+name = "Catalunya"
+laps = 66
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Barcelona-Catalunya_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/barcelona-catalunya"
+[[circuits]]
+name = "Montreal"
+laps = 70
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Canadian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/canada"
+[[circuits]]
+name = "Spielberg"
+laps = 71
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Austrian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/austria"
+[[circuits]]
+name = "Silverstone"
+laps = 52
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_British_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/great-britain"
+[[circuits]]
+name = "Spa-Francorchamps"
+laps = 44
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Belgian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/belgium"
+[[circuits]]
+name = "Hungaroring"
+laps = 70
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Hungarian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/hungary"
+[[circuits]]
+name = "Zandvoort"
+laps = 72
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Dutch_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/netherlands"
+[[circuits]]
+name = "Monza"
+laps = 53
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Italian_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/italy"
+[[circuits]]
+name = "Baku"
+laps = 51
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Azerbaijan_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/azerbaijan"
+[[circuits]]
+name = "Singapore"
+laps = 62
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Singapore_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/singapore"
+[[circuits]]
+name = "Austin"
+laps = 56
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_United_States_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/united-states"
+[[circuits]]
+name = "Mexico City"
+laps = 71
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Mexico_City_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/mexico"
+[[circuits]]
+name = "Interlagos"
+laps = 71
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_S%C3%A3o_Paulo_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/brazil"
+[[circuits]]
+name = "Las Vegas"
+laps = 50
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Las_Vegas_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/las-vegas"
+[[circuits]]
+name = "Lusail"
+laps = 57
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Qatar_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/qatar"
+[[circuits]]
+name = "Yas Marina Circuit"
+laps = 58
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Abu_Dhabi_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/united-arab-emirates"
+[[circuits]]
+name = "Madring"
+laps = 57
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Spanish_Grand_Prix"
+source = "https://www.formula1.com/en/racing/2026/spain"
+[[circuits]]
+name = "Kuala Lumpur"
+laps = 56
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://en.wikipedia.org/wiki/2026_Bahrain_Grand_Prix_in_Malaysia"
+source = "https://www.formula1.com/en/racing/2026/bahrain"
+
+# id: the same for a renamed team. power_unit: who built it, whatever the badge says.
+[[teams]]
+name = "Mercedes"
+id = "mercedes"
+power_unit = "Mercedes"
+source = "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_entry_list_v2.pdf"
+[[teams]]
+name = "Ferrari"
+id = "ferrari"
+power_unit = "Ferrari"
+source = "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_entry_list_v2.pdf"
+[[teams]]
+name = "Red Bull Racing"
+id = "red_bull"
+power_unit = "Red Bull Ford"
+source = "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_entry_list_v2.pdf"
+[[teams]]
+name = "McLaren"
+id = "mclaren"
+power_unit = "Mercedes"
+source = "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_entry_list_v2.pdf"
+[[teams]]
+name = "Williams"
+id = "williams"
+power_unit = "Mercedes"
+source = "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_entry_list_v2.pdf"
+[[teams]]
+name = "Haas F1 Team"
+id = "haas"
+power_unit = "Ferrari"
+source = "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_entry_list_v2.pdf"
+[[teams]]
+name = "Aston Martin"
+id = "silverstone_team"
+power_unit = "Honda"
+source = "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_entry_list_v2.pdf"
+[[teams]]
+name = "Alpine"
+id = "enstone"
+power_unit = "Mercedes"
+source = "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_entry_list_v2.pdf"
+[[teams]]
+name = "Racing Bulls"
+id = "faenza"
+power_unit = "Red Bull Ford"
+source = "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_entry_list_v2.pdf"
+[[teams]]
+name = "Audi"
+id = "hinwil"
+power_unit = "Audi"
+source = "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_entry_list_v2.pdf"
+[[teams]]
+name = "Cadillac"
+id = "cadillac"
+power_unit = "Ferrari"
+source = "https://www.fia.com/system/files/decision-document/2026_australian_grand_prix_-_entry_list_v2.pdf"

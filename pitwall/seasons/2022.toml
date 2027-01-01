@@ -1,0 +1,179 @@
+year = 2022  # for training only: races from TracingInsights, see src/pitwall/data/history.py
+
+[compounds]  # softest first; roles, not the names on the tyres
+dry = ["SOFT", "MEDIUM", "HARD"]
+wet = ["INTERMEDIATE", "WET"]
+source = "https://www.fia.com/sites/default/files/fia_2022_formula_1_sporting_regulations_-_issue_9_-_2022-10-19_0.pdf"
+
+[passing]
+system = "drs"
+source = "https://www.fia.com/sites/default/files/fia_2022_formula_1_sporting_regulations_-_issue_9_-_2022-10-19_0.pdf"
+
+[[rules]]
+type = "min_dry_compounds"
+value = 2
+source = "https://www.fia.com/sites/default/files/fia_2022_formula_1_sporting_regulations_-_issue_9_-_2022-10-19_0.pdf"
+
+# Scheduled distance as in the official timing.
+[[circuits]]
+name = "Sakhir"
+laps = 57
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-bahrain-grand-prix---preview/"
+[[circuits]]
+name = "Jeddah"
+laps = 50
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-saudi-arabia-grand-prix---preview/"
+[[circuits]]
+name = "Melbourne"
+laps = 58
+nominated = [2, 3, 5]  # C-numbers, hardest first
+nominated_source = "https://www.fia.com/sites/default/files/decision-document/2022%20Australian%20Grand%20Prix%20-%20Event%20Notes%20-%20Red%20Zone%20and%20Pirelli%20Preview.pdf"
+[[circuits]]
+name = "Imola"
+laps = 63
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-italian-grand-prix---preview/"
+[[circuits]]
+name = "Miami"
+laps = 57
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-miami-grand-prix---preview/"
+[[circuits]]
+name = "Catalunya"
+laps = 66
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-spanish-grand-prix---preview/"
+[[circuits]]
+name = "Monte Carlo"
+laps = 77
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-monaco-grand-prix--preview/"
+[[circuits]]
+name = "Baku"
+laps = 51
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-azerbaijan-grand-prix--preview/"
+[[circuits]]
+name = "Montreal"
+laps = 70
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-canada-grand-prix---preview/"
+[[circuits]]
+name = "Silverstone"
+laps = 52
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-british-grand-prix--preview/"
+[[circuits]]
+name = "Spielberg"
+laps = 71
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-austrian-grand-prix---preview/"
+[[circuits]]
+name = "Paul Ricard"
+laps = 53
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-french-grand-prix--preview/"
+[[circuits]]
+name = "Hungaroring"
+laps = 70
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-hungarian-grand-prix---preview/"
+[[circuits]]
+name = "Spa-Francorchamps"
+laps = 44
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-belgian-grand-prix---preview/"
+[[circuits]]
+name = "Zandvoort"
+laps = 72
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-dutch-grand-prix--preview/"
+[[circuits]]
+name = "Monza"
+laps = 53
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-italian-grand-prix---preview-2/"
+[[circuits]]
+name = "Singapore"
+laps = 61
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-singapore-grand-prix---preview/"
+[[circuits]]
+name = "Suzuka"
+laps = 53
+nominated = [1, 2, 3]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-japanese-grand-prix---preview/"
+[[circuits]]
+name = "Austin"
+laps = 56
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-united-states-grand-prix---preview-0/"
+[[circuits]]
+name = "Mexico City"
+laps = 71
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-mexican-grand-prix--preview/"
+[[circuits]]
+name = "Interlagos"
+laps = 71
+nominated = [2, 3, 4]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-brazilian-grand-prix---preview/"
+[[circuits]]
+name = "Yas Marina Circuit"
+laps = 58
+nominated = [3, 4, 5]  # C-numbers, hardest first
+nominated_source = "https://press.pirelli.com/2022-abu-dhabi-grand-prix--preview/"
+
+# id: the same for a renamed team. power_unit: who built it, whatever the badge says.
+[[teams]]
+name = "Mercedes"
+id = "mercedes"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2022%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Ferrari"
+id = "ferrari"
+power_unit = "Ferrari"
+source = "https://www.fia.com/sites/default/files/decision-document/2022%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Red Bull Racing"
+id = "red_bull"
+power_unit = "Honda"
+source = "https://www.fia.com/sites/default/files/decision-document/2022%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "McLaren"
+id = "mclaren"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2022%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Williams"
+id = "williams"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2022%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Haas F1 Team"
+id = "haas"
+power_unit = "Ferrari"
+source = "https://www.fia.com/sites/default/files/decision-document/2022%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Aston Martin"
+id = "silverstone_team"
+power_unit = "Mercedes"
+source = "https://www.fia.com/sites/default/files/decision-document/2022%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Alpine"
+id = "enstone"
+power_unit = "Renault"
+source = "https://www.fia.com/sites/default/files/decision-document/2022%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "AlphaTauri"
+id = "faenza"
+power_unit = "Honda"
+source = "https://www.fia.com/sites/default/files/decision-document/2022%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
+[[teams]]
+name = "Alfa Romeo"
+id = "hinwil"
+power_unit = "Ferrari"
+source = "https://www.fia.com/sites/default/files/decision-document/2022%20Bahrain%20Grand%20Prix%20-%20Entry%20List.pdf"
